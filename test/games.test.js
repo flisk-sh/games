@@ -23,6 +23,22 @@ describe('catalog.json', () => {
   });
 });
 
+describe('analytics', () => {
+  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
+  const head = html.slice(0, html.indexOf('</head>'));
+
+  test('the Flisk snippet is in the <head> of the served page', () => {
+    expect(head).toContain('<script defer data-domain="games.flisk.si" src="https://flisk.sh/a.js"></script>');
+  });
+
+  test('the CSP allows the analytics script and its beacon endpoint', () => {
+    const csp = headers.split('\n').find((l) => l.trim().startsWith('content-security-policy:'));
+    expect(csp).toContain("script-src 'self' https://flisk.sh");
+    expect(csp).toContain("connect-src 'self' https://analytics.flisk.si");
+  });
+});
+
 const b64u = (bytes) => Buffer.from(bytes).toString('base64url');
 const pair = await crypto.subtle.generateKey('Ed25519', true, ['sign', 'verify']);
 async function token(claims) {
