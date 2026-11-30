@@ -37,6 +37,12 @@ describe('analytics', () => {
     expect(csp).toContain("script-src 'self' https://flisk.sh");
     expect(csp).toContain("connect-src 'self' https://analytics.flisk.si");
   });
+
+  test('the CSP lets the analytics dashboard frame the site', () => {
+    const csp = headers.split('\n').find((l) => l.trim().startsWith('content-security-policy:'));
+    expect(csp).toContain("frame-ancestors 'self' https://analytics.flisk.si");
+    expect(csp).not.toContain("frame-ancestors 'none'");
+  });
 });
 
 const b64u = (bytes) => Buffer.from(bytes).toString('base64url');

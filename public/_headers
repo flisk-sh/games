@@ -1,5 +1,5 @@
 /*
-  content-security-policy: default-src 'self'; script-src 'self' https://flisk.sh; connect-src 'self' https://analytics.flisk.si; img-src 'self' data: https://github.com https://avatars.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  content-security-policy: default-src 'self'; script-src 'self' https://flisk.sh; connect-src 'self' https://analytics.flisk.si; img-src 'self' data: https://github.com https://avatars.githubusercontent.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self' https://analytics.flisk.si
   x-content-type-options: nosniff
   strict-transport-security: max-age=31536000; includeSubDomains
   referrer-policy: strict-origin-when-cross-origin
