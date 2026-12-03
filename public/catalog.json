@@ -185,5 +185,49 @@
     "description": "Flip the diverters, sort every gear!",
     "added": "2026-12-02",
     "embed": true
+  },
+  {
+    "id": "warship-workshop",
+    "title": "WARSHIP WORKSHOP",
+    "author": "Ant Games",
+    "url": "https://antgames.ai/play/warship-workshop/#play",
+    "thumb": "/thumbs/warship-workshop.jpg",
+    "category": "Strategy",
+    "description": "Free 3D spaceship builder and space auto battler with 289 parts, 30 hulls, and a 1000-rank online ladder. No sign-up, no pay-to-win.",
+    "added": "2026-12-03",
+    "embed": true
+  },
+  {
+    "id": "bridge-stress-test",
+    "title": "BRIDGE STRESS TEST",
+    "author": "Ant Games",
+    "url": "https://antgames.ai/play/bridge-stress-test/",
+    "thumb": "/thumbs/bridge-stress-test.jpg",
+    "category": "Simulation",
+    "description": "Physics bridge-building simulation: draw truss bridges of timber, rope, iron, and steel, run trains across 60 levels, and watch live stress colours.",
+    "added": "2026-12-03",
+    "embed": true
+  },
+  {
+    "id": "scarecrow-smasher",
+    "title": "SCARECROW SMASHER",
+    "author": "Ant Games",
+    "url": "https://antgames.ai/play/scarecrow-smasher/",
+    "thumb": "/thumbs/scarecrow-smasher.jpg",
+    "category": "Action",
+    "description": "Iron ball arena brawler where you only move while a chained iron ball swings and smashes 8 waves of scarecrows and the Scarecrow King.",
+    "added": "2026-12-03",
+    "embed": true
+  },
+  {
+    "id": "star-against-the-dark",
+    "title": "STAR AGAINST THE DARK",
+    "author": "Ant Games",
+    "url": "https://antgames.ai/play/star-against-the-dark/",
+    "thumb": "/thumbs/star-against-the-dark.jpg",
+    "category": "Roguelite",
+    "description": "Space survivor-like roguelite: play as a newborn star whipping orbiting worlds into enemies across 5 epochs, 5 bosses, daily runs, and endless mode.",
+    "added": "2026-12-03",
+    "embed": true
   }
 ]
