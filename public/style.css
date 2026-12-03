@@ -13,11 +13,12 @@ header { position:sticky; top:0; z-index:5; height:68px; display:flex; align-ite
 .pill.light { background:var(--inv); color:var(--invtext) }
 .pill.accent { background:var(--accent); color:#fff }
 .icon { background:none; border:0; font-size:20px; cursor:pointer }
-aside { position:fixed; top:68px; bottom:0; left:0; width:240px; display:flex; flex-direction:column; gap:4px; padding:20px 10px; border-right:1px solid var(--line) }
+aside { position:sticky; top:68px; float:left; box-sizing:border-box; height:calc(100vh - 68px); width:240px; display:flex; flex-direction:column; gap:4px; padding:20px 10px; border-right:1px solid var(--line) }
 aside p { margin:14px 14px 6px; color:var(--muted); font-size:13px }
 aside a { display:flex; gap:14px; padding:11px 14px; border-radius:12px }
 aside a:hover, aside a[aria-current] { background:var(--panel) }
 #theme { margin-top:auto }
+flisk-footer { clear:both; position:relative; z-index:6 }
 main { margin-left:240px; min-height:calc(100vh - 68px) }
 .menu aside, .watching aside { display:none }
 .watching main, .menu main { margin-left:0 }
@@ -63,7 +64,7 @@ main { margin-left:240px; min-height:calc(100vh - 68px) }
   #import, .login { display:none }
   #account { margin-left:auto }
   .pill { padding:0 12px; font-size:13px }
-  aside { display:none; background:var(--bg); z-index:4; width:240px }
+  aside { position:fixed; top:68px; bottom:0; left:0; height:auto; display:none; background:var(--bg); z-index:4; width:240px }
   .menu aside, .watching.menu aside { display:flex }
   main, .menu main, .watching.menu main { margin-left:0 }
   .chips { padding:14px }
