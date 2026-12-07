@@ -185,5 +185,16 @@
     "description": "Flip the diverters, sort every gear!",
     "added": "2026-12-02",
     "embed": true
+  },
+  {
+    "id": "hiddeno",
+    "title": "HiddenO",
+    "author": "Foreducator",
+    "url": "https://www.hiddeno.com/en?utm_source=flisk_games&utm_medium=game_directory&utm_campaign=hiddeno_community_202612&utm_content=board_game_rematch",
+    "thumb": "/thumbs/hiddeno.jpg",
+    "category": "Gaming",
+    "description": "Would you play a rematch after losing by one point? Pick O (yes) or X (no), then guess how many friends picked O, including yourself. Create a room and invite 2–11 friends. Free basic play in English or Korean, with no account. Thumbnail shows bot practice.",
+    "added": "2026-12-08",
+    "embed": false
   }
 ]
