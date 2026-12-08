@@ -196,5 +196,16 @@
     "description": "Would you play a rematch after losing by one point? Pick O (yes) or X (no), then guess how many friends picked O, including yourself. Create a room and invite 2–11 friends. Free basic play in English or Korean, with no account. Thumbnail shows bot practice.",
     "added": "2026-12-08",
     "embed": false
+  },
+  {
+    "id": "ton-vrai-prix",
+    "title": "Ton Vrai Prix",
+    "author": "Daniel",
+    "url": "https://tonvraiprix.com/?lang=en",
+    "thumb": "/thumbs/ton-vrai-prix.png",
+    "category": "Gaming",
+    "description": "A free humorous quiz: answer funny questions about your habits and choices, and the game calculates your true price in euros. In English, French and Danish.",
+    "added": "2026-12-08",
+    "embed": true
   }
 ]
