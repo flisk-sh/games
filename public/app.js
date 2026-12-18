@@ -108,7 +108,7 @@ function setFull(stage, on) {
     setTimeout(fallback, 500);
   }
   else if (on) stage.classList.add('max');
-  else if (document.fullscreenElement === stage) document.exitFullscreen();
+  else if (document.fullscreenElement === stage) document.exitFullscreen().catch(() => {});
   else stage.classList.remove('max');
 }
 
