@@ -36,11 +36,18 @@ function toast(text) {
 
 const host = (url) => new URL(url).hostname;
 
+// A thumb is a file in /thumbs/ or the game's own share picture on its site, loaded from there and
+// never copied. A game with neither gets a tile with its title.
+function thumb(game, props = {}) {
+  if (!game.thumb) return el('div', { class: 'thumb blank', ...props }, el('span', {}, game.title));
+  return el('img', { class: 'thumb', src: game.thumb, alt: '', referrerpolicy: 'no-referrer', ...props });
+}
+
 function card(game) {
   return el('a', { class: 'card', href: `/play/${game.id}`, 'data-nav': '' },
-    el('img', { class: 'thumb', src: game.thumb, alt: '', loading: 'lazy' }),
+    thumb(game, { loading: 'lazy' }),
     el('div', { class: 'meta' },
-      el('span', { class: 'avatar' }, game.author[0]),
+      el('span', { class: 'avatar' }, game.author.replace(/^@/, '')[0]),
       el('div', {},
         el('h3', {}, game.title),
         el('p', {}, game.author),
@@ -76,7 +83,7 @@ function player(game) {
     return el('iframe', { class: 'frame', src: game.url, title: game.title, allow: 'fullscreen; gamepad; autoplay', allowfullscreen: '', sandbox: 'allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-forms' });
   }
   return el('a', { class: 'frame poster', href: game.url, target: '_blank', rel: 'noopener' },
-    el('img', { src: game.thumb, alt: '' }),
+    game.thumb ? el('img', { src: game.thumb, alt: '', referrerpolicy: 'no-referrer' }) : el('span', { class: 'poster-title' }, game.title),
     el('span', { class: 'pill play' }, '▶ Play in a new tab'));
 }
 
@@ -97,14 +104,16 @@ function play(game) {
       frame,
       el('h1', {}, game.title),
       el('div', { class: 'actions' },
-        el('span', { class: 'avatar' }, game.author[0]),
+        el('span', { class: 'avatar' }, game.author.replace(/^@/, '')[0]),
         el('strong', {}, game.author),
         el('span', { class: 'spacer' }),
         game.embed && el('button', { type: 'button', class: 'pill', onclick: () => frame.requestFullscreen?.() }, '⤢ Fullscreen'),
         el('a', { class: 'pill', href: game.url, target: '_blank', rel: 'noopener' }, '↗ Open'),
+        game.post && el('a', { class: 'pill', href: game.post, target: '_blank', rel: 'noopener' }, 'Author\'s post'),
         el('button', { type: 'button', class: 'pill', onclick: () => share(game) }, 'Share'),
         save),
-      el('p', { class: 'about' }, game.description)),
+      el('p', { class: 'about' }, game.description),
+      game.post && el('p', { class: 'credit' }, `Made and hosted by ${game.author}. Listed from their post, not made by Flisk.`)),
     el('div', { class: 'next' },
       el('h2', {}, 'Up next'),
       ...others.map(card)))];
@@ -112,7 +121,7 @@ function play(game) {
 
 function feed() {
   return [el('div', { class: 'feed' }, ...games.filter(matches).map((g) => el('article', {},
-    el('a', { href: `/play/${g.id}`, 'data-nav': '' }, el('img', { class: 'thumb', src: g.thumb, alt: '' }), el('h3', {}, g.title)),
+    el('a', { href: `/play/${g.id}`, 'data-nav': '' }, thumb(g, { loading: 'lazy' }), el('h3', {}, g.title)),
     el('p', {}, g.description))))];
 }
 

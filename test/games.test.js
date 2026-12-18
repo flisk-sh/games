@@ -5,10 +5,10 @@ import { handle, safePath } from '../src/index.js';
 const catalog = JSON.parse(readFileSync(new URL('../public/catalog.json', import.meta.url)));
 
 describe('catalog.json', () => {
-  test('every entry is complete, https, and has a thumbnail in the repo', () => {
+  test('every entry is complete and https; a thumbnail is in the repo, on the game\'s own site, or none', () => {
     expect(catalog.length).toBeGreaterThan(0);
     for (const g of catalog) {
-      for (const key of ['id', 'title', 'author', 'url', 'thumb', 'category', 'description', 'added']) expect(typeof g[key] === 'string' && g[key].length > 0).toBe(true);
+      for (const key of ['id', 'title', 'author', 'url', 'category', 'description', 'added']) expect(typeof g[key] === 'string' && g[key].length > 0).toBe(true);
       expect(g.id).toMatch(/^[a-z0-9-]+$/);
       expect(g.added).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(typeof g.embed).toBe('boolean');
@@ -16,8 +16,13 @@ describe('catalog.json', () => {
       expect(url.protocol).toBe('https:');
       // A framed page on our own origin would escape the iframe sandbox.
       expect(url.hostname).not.toBe('games.flisk.si');
-      expect(g.thumb).toMatch(/^\/thumbs\/[a-z0-9-]+\.(png|jpg|webp)$/);
-      expect(existsSync(new URL(`../public${g.thumb}`, import.meta.url))).toBe(true);
+      if (g.thumb?.startsWith('/')) {
+        expect(g.thumb).toMatch(/^\/thumbs\/[a-z0-9-]+\.(png|jpg|webp)$/);
+        expect(existsSync(new URL(`../public${g.thumb}`, import.meta.url))).toBe(true);
+      } else if (g.thumb !== undefined) {
+        expect(new URL(g.thumb).protocol).toBe('https:');
+      }
+      if (g.post !== undefined) expect(g.post).toMatch(/^https:\/\/x\.com\/[^/]+\/status\/\d+$/);
     }
     expect(new Set(catalog.map((g) => g.id)).size).toBe(catalog.length);
   });

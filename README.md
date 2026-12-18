@@ -11,10 +11,11 @@ Open a pull request that adds one entry to [`public/catalog.json`](public/catalo
 | `id` | Lowercase letters, digits and dashes. The page is `/play/<id>`. |
 | `title`, `author`, `description` | Plain text. |
 | `url` | The game's `https` address. You host it. |
-| `thumb` | `/thumbs/<name>.png`, `.jpg` or `.webp`. |
+| `thumb` | `/thumbs/<name>.png`, `.jpg` or `.webp`, or the `https` address of the game's own share picture (its `og:image`), loaded from the game's site. Leave it out and the card shows the title. |
 | `category` | One word or two. Each category becomes a filter. |
 | `added` | `YYYY-MM-DD`. |
 | `embed` | `true` to play inside Games. Use `false` if your site blocks framing (`x-frame-options` or CSP `frame-ancestors`); to allow it, add `https://games.flisk.si` to `frame-ancestors`. |
+| `post` | Optional. The `https://x.com/<user>/status/<id>` post where the author shared the game. The page then links it and says the game is the author's, not Flisk's. |
 
 ## Sign-in
 
