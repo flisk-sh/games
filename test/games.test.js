@@ -105,3 +105,16 @@ describe('sign-in', () => {
     expect(safePath('/play/koi-pond')).toBe('/play/koi-pond');
   });
 });
+
+describe('player', () => {
+  const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+  test('a game that plays here never links out to its site; only one that blocks framing does', () => {
+    expect(app.match(/href: game\.url/g)).toHaveLength(1);
+    expect(app).toContain("if (!game.embed) {\n    return el('a', { class: 'frame poster', href: game.url");
+  });
+  test('the game loads at once, with a fullscreen button on the game and a fallback that fills the window', () => {
+    expect(app).toContain("loading: 'eager'");
+    expect(app).toContain("class: 'fs'");
+    expect(app).toContain("stage.classList.add('max')");
+  });
+});
