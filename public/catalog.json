@@ -517,5 +517,51 @@
     "added": "2026-12-18",
     "embed": true,
     "post": "https://x.com/creative_wotaku/status/2131620677014913392"
+  },
+  {
+    "id": "lab-finiyang-com-navigator-station",
+    "title": "Astra Max vs Gemini 4 Neon, one-file offline game",
+    "author": "@FiniYang",
+    "url": "https://lab.finiyang.com/#navigator-station",
+    "thumb": "https://lab.finiyang.com/og-cover.jpg?v=20261219",
+    "category": "GPT-6.3 Astra",
+    "description": "Both models got the same prompt at top thinking levels for a playable single file; Astra took 42 min 57 s, 636 KB, 618k faces, Neon 22 min 56 s, 648 KB, 92k.",
+    "added": "2026-12-18",
+    "embed": true,
+    "post": "https://x.com/FiniYang/status/2129492154401624361"
+  },
+  {
+    "id": "patch-gg-rehan-starfall-vale",
+    "title": "A one-shot demo with a playable link",
+    "author": "@rehan_shei",
+    "url": "https://patch.gg/rehan/starfall-vale",
+    "thumb": "https://patch.gg/api/cards/block/rehan/starfall-vale?v=a2efeb78bed5126e",
+    "category": "GPT-6.3 Astra",
+    "description": "A 26-second demo the author says was made in one shot; a demo link is attached, and the post doesn't say what it shows.",
+    "added": "2026-12-18",
+    "embed": true,
+    "post": "https://x.com/rehan_shei/status/2131525096200437919"
+  },
+  {
+    "id": "covelet-oooo-so",
+    "title": "A Three.js remake of the game Sandcastle, plus its launch vi",
+    "author": "@cats_juice",
+    "url": "https://covelet.oooo.so/",
+    "category": "GPT-6.3 Astra",
+    "description": "A 20-minute Three.js recreation of Sandcastle, three days before its release, plus a launch video the model made in another 10 minutes. The author says details trail the original.",
+    "added": "2026-12-18",
+    "embed": true,
+    "post": "https://x.com/cats_juice/status/2131682750428275027"
+  },
+  {
+    "id": "mossmere-netlify-app",
+    "title": "An interactive 3D village in pure code",
+    "author": "@MMaxFan",
+    "url": "https://mossmere.netlify.app/",
+    "category": "GPT-6.3 Astra",
+    "description": "A 3D game village generated in pure code in which every element can be interacted with; a demo link is included.",
+    "added": "2026-12-18",
+    "embed": true,
+    "post": "https://x.com/MMaxFan/status/2131762477323227372"
   }
 ]
