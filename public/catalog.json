@@ -563,5 +563,16 @@
     "added": "2026-12-18",
     "embed": true,
     "post": "https://x.com/MMaxFan/status/2131762477323227372"
+  },
+  {
+    "id": "gummy-snap",
+    "title": "Gummy Snap",
+    "author": "Block Puzzle Torture",
+    "url": "https://blockpuzzletorture.space/gummy-snap",
+    "thumb": "https://img.blockpuzzletorture.space/s_1n4268533v6p6u/share.c528ebb7cc.png",
+    "category": "Gaming",
+    "description": "Fill a box with gummy candies by splitting and rejoining pieces. The daily puzzle and first nine boxes are free without an account. An optional one-time pass normally unlocks later boxes and Free Play.",
+    "added": "2026-12-19",
+    "embed": false
   }
 ]
