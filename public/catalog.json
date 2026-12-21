@@ -620,5 +620,119 @@
     "added": "2026-12-21",
     "embed": false,
     "post": "https://x.com/tjake/status/2135106048637939787"
+  },
+  {
+    "id": "tire-money-vercel-app",
+    "title": "Tire Money, a car drifting game",
+    "author": "@MaybeFlorent",
+    "url": "https://tire-money.vercel.app/",
+    "thumb": "https://tire-money.vercel.app/preview.jpg",
+    "category": "Claude Opus 5.6",
+    "description": "Drift around roundabouts and a container yard. The author says Opus 5.6 made it from a single prompt.",
+    "added": "2026-12-21",
+    "embed": true,
+    "post": "https://x.com/MaybeFlorent/status/2135116987042824579"
+  },
+  {
+    "id": "games-flowglad-com-claude-fps",
+    "title": "Afterlight, a first-person shooter in the browser",
+    "author": "@agreeahmed",
+    "url": "https://games.flowglad.com/claude/fps/",
+    "category": "Claude Opus 5.6",
+    "description": "A first-person shooter that runs in the browser. The author says Opus 5.6 made it for Andres Gonzalez.",
+    "added": "2026-12-21",
+    "embed": true,
+    "post": "https://x.com/agreeahmed/status/2135105474475495452"
+  },
+  {
+    "id": "eyewall-sage-vercel-app",
+    "title": "Eyewall, a drive to outrun a tornado",
+    "author": "@Logesh236",
+    "url": "https://eyewall-sage.vercel.app/",
+    "category": "Claude Opus 5.6",
+    "description": "Outrun a tornado in a sports car. The author built it with Opus 5.5, then had Opus 5.6 audit and upgrade it.",
+    "added": "2026-12-21",
+    "embed": true,
+    "post": "https://x.com/Logesh236/status/2135121366987030765"
+  },
+  {
+    "id": "sunset-clash-vercel-app",
+    "title": "Sunset Clash, a fighting game at a shrine",
+    "author": "@czarr122123",
+    "url": "https://sunset-clash.vercel.app/",
+    "category": "Claude Opus 5.6",
+    "description": "Five fighters, an arcade mode and two players on one keyboard. The author says Opus 5.6 made it in about one prompt.",
+    "added": "2026-12-21",
+    "embed": true,
+    "post": "https://x.com/czarr122123/status/2135106708943061141"
+  },
+  {
+    "id": "bashirk-github-io-beast",
+    "title": "Beast, a giant monster that wrecks a city",
+    "author": "@oba_agba",
+    "url": "https://bashirk.github.io/beast/",
+    "category": "Claude Opus 5.6",
+    "description": "Play a giant beast and wreck a city, in one 48 KB HTML file with no engine or assets, the author says.",
+    "added": "2026-12-21",
+    "embed": true,
+    "post": "https://x.com/oba_agba/status/2135126641127158120"
+  },
+  {
+    "id": "t-war-co-il-cs",
+    "title": "Chrono Siege, a tower battle across nine eras",
+    "author": "@GalZakay",
+    "url": "https://t-war.co.il/CS",
+    "category": "Claude Opus 5.6",
+    "description": "Train units, build turrets and advance from age to age to break the enemy base. The author credits Opus 5.6 for the game design.",
+    "added": "2026-12-21",
+    "embed": false,
+    "post": "https://x.com/GalZakay/status/2135131760987967897"
+  },
+  {
+    "id": "curse-machhapuchre-bbibek-xyz",
+    "title": "The Curse of Machhapuchhre, a climbing adventure",
+    "author": "@morphhyy",
+    "url": "https://curse-machhapuchre.bbibek.xyz/",
+    "thumb": "https://curse-machhapuchre.bbibek.xyz/og.jpg",
+    "category": "Claude Opus 5.6",
+    "description": "Follow your father up the mountain nobody climbs, after only his journal came back. The author made it to test Opus 5.6.",
+    "added": "2026-12-21",
+    "embed": true,
+    "post": "https://x.com/morphhyy/status/2135121085704364261"
+  },
+  {
+    "id": "cxkki-github-io-looptown",
+    "title": "Looptown, an open city that curls over your head",
+    "author": "@painszl",
+    "url": "https://cxkki.github.io/looptown/",
+    "thumb": "https://cxkki.github.io/looptown/screenshot.jpg",
+    "category": "Claude Opus 5.6",
+    "description": "An open-world game with rope swinging and a portal gun to five worlds. Opus 5.6 ran it and Sonnet 5.6 wrote most code, the author says.",
+    "added": "2026-12-21",
+    "embed": true,
+    "post": "https://x.com/painszl/status/2135133857762394367"
+  },
+  {
+    "id": "gameslop-live-lab-retro-3d-claude-opus-5-6-maze-1",
+    "title": "Maze Munch 3D, a maze chase game",
+    "author": "@TheGameSlop",
+    "url": "https://gameslop.live/lab/retro-3d/claude-opus-5-6-maze-1/",
+    "category": "Claude Opus 5.6",
+    "description": "Eat every seed in a garden maze while four chasers hunt you. Made with Opus 5.6 in the author's model benchmark.",
+    "added": "2026-12-21",
+    "embed": false,
+    "post": "https://x.com/TheGameSlop/status/2135123322694512871"
+  },
+  {
+    "id": "opengame-io-g-k6j2ff7gex",
+    "title": "Hold Up the Sun, a flock of 10,000 starlings",
+    "author": "@NaBekhterev",
+    "url": "https://opengame.io/g/k6j2ff7gex",
+    "thumb": "https://opengame.io/api/og/game/k6j2ff7gex/card?v=1&d=18&a=8662d316&s=plain",
+    "category": "Claude Opus 5.6",
+    "description": "You are a flock of starlings holding up the sun. The author says Opus 5.6 made it from one prompt, with code only.",
+    "added": "2026-12-21",
+    "embed": false,
+    "post": "https://x.com/NaBekhterev/status/2135129837207744797"
   }
 ]
