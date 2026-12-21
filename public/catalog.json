@@ -563,5 +563,62 @@
     "added": "2026-12-18",
     "embed": true,
     "post": "https://x.com/MMaxFan/status/2131762477323227372"
+  },
+  {
+    "id": "ruhrside-com",
+    "title": "Ruhrside, an open world of the author's hometown",
+    "author": "@felixrieseberg",
+    "url": "https://ruhrside.com",
+    "thumb": "https://ruhrside.com/img/share.jpg",
+    "category": "Claude Opus 5.6",
+    "description": "An open-world browser game: walk, drive, sail and fly through Mülheim an der Ruhr, rebuilt from open map data. The author says they built it with Opus 5.6.",
+    "added": "2026-12-21",
+    "embed": true,
+    "post": "https://x.com/felixrieseberg/status/2135104418165211159"
+  },
+  {
+    "id": "claude-ai-artifact-rcbnu7bwzvefy3dleryxsz",
+    "title": "Snowbody, a snowboarding game you play with your body",
+    "author": "@maxleiter",
+    "url": "https://claude.ai/artifact/RcbnU7bwzvEfy3DLerYxSz?sk=kQ7u0Ou0XD5TywQZg23w_A",
+    "category": "Claude Opus 5.6",
+    "description": "A snowboarding game in a Claude artifact that uses the camera: stand sideways and lean to steer, or click to play.",
+    "added": "2026-12-21",
+    "embed": false,
+    "post": "https://x.com/maxleiter/status/2135110195638628677"
+  },
+  {
+    "id": "play-times-table-netlify-app",
+    "title": "Times Table, a game where you change the year and genre",
+    "author": "@emollick",
+    "url": "https://play-times-table.netlify.app/",
+    "thumb": "https://play-times-table.netlify.app/card.jpg",
+    "category": "Claude Opus 5.6",
+    "description": "Switch the year and the genre while you play, and the rules change too. The author says Opus 5.6 built it in about three and a half hours, then a few more prompts.",
+    "added": "2026-12-21",
+    "embed": true,
+    "post": "https://x.com/emollick/status/2135099327836024869"
+  },
+  {
+    "id": "rezait00-github-io-agent-demos-prompts-standing-rain-generations-opus-5-6-claude",
+    "title": "Standing Rain, a first-person shooter made in 48 minutes",
+    "author": "@RezAIT00",
+    "url": "https://rezait00.github.io/agent-demos/prompts/standing-rain/generations/opus-5.6-claude-code-team/standing-rain.html",
+    "category": "Claude Opus 5.6",
+    "description": "An FPS the author says three Opus 5.6 subagents made in 48 minutes. The prompt and source are in the author's repo.",
+    "added": "2026-12-21",
+    "embed": true,
+    "post": "https://x.com/RezAIT00/status/2135112945306857615"
+  },
+  {
+    "id": "claude-ai-artifact-8zw8arh2usnempsxdzmx1d",
+    "title": "Midnight Run, a holiday pinball game",
+    "author": "@tjake",
+    "url": "https://claude.ai/artifact/8ZW8aRH2usnEmPsXDzMx1d",
+    "category": "Claude Opus 5.6",
+    "description": "A Christmas Eve pinball table with three balls and six jobs to finish before midnight. The author says Opus 5.6 made it in one shot.",
+    "added": "2026-12-21",
+    "embed": false,
+    "post": "https://x.com/tjake/status/2135106048637939787"
   }
 ]
