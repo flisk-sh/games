@@ -1,0 +1,28 @@
+name: Report a game
+description: A game listed on games.flisk.si that is illegal, uses your work without permission, shows personal data, or is not safe for children.
+title: "Report: <game id>"
+labels: [report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Do not write your email, phone number or anything private. A person reads every report and decides; a report alone removes nothing.
+        Games only lists games that their authors host. To have a game taken off this list, say so here. The author's own site is the place to ask for the game itself to go; for copyright, include where your work is and where this game uses it.
+  - type: input
+    id: game
+    attributes:
+      label: The game's address on Games
+      description: Such as https://games.flisk.si/play/hoop-flick
+    validations:
+      required: true
+  - type: dropdown
+    id: why
+    attributes:
+      label: What is wrong
+      options: [Copyright, Illegal content, Personal data, Not suitable for children (ads, tracking, content), Malware or a scam, Something else]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details

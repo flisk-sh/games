@@ -17,6 +17,10 @@ Open a pull request that adds one entry to [`public/catalog.json`](public/catalo
 | `embed` | `true` to play inside Games. Use `false` if your site blocks framing (`x-frame-options` or CSP `frame-ancestors`); to allow it, add `https://games.flisk.si` to `frame-ancestors`. |
 | `post` | Optional. The `https://x.com/<user>/status/<id>` post where the author shared the game. The page then links it and says the game is the author's, not Flisk's. |
 
+## Report a game
+
+Every game page has a Report this game button. It opens the `report-game` issue form (public: no email). A person reads it and decides; a game is taken off by a pull request that deletes its entry. Privacy: [games.flisk.si/privacy](https://games.flisk.si/privacy).
+
 ## Sign-in
 
 GitHub sign-in goes through [flisk-sh/login](https://github.com/flisk-sh/login). This repo holds no secrets: it checks the login token with a public key and keeps sessions in Cloudflare KV. Saved games stay in the visitor's browser.

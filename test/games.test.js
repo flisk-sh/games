@@ -118,3 +118,30 @@ describe('player', () => {
     expect(app).toContain("stage.classList.add('max')");
   });
 });
+
+describe('the report link and the privacy page', () => {
+  const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+  const privacy = app.slice(app.indexOf('function privacy()'), app.indexOf('function render()'));
+
+  test('every game page links to a report form that is in the repo', () => {
+    expect(app).toContain('template=report-game.yml');
+    expect(existsSync(new URL('../.github/ISSUE_TEMPLATE/report-game.yml', import.meta.url))).toBe(true);
+  });
+
+  test('the privacy page names every cookie and browser key the code uses, and links the shared terms', () => {
+    const worker = readFileSync(new URL('../src/index.js', import.meta.url), 'utf8');
+    for (const name of worker.match(/__Host-games_\w+/g)) expect(privacy).toContain(name);
+    for (const key of ['theme', 'saved:']) expect(privacy).toContain(key);
+    for (const key of app.match(/store\.set\('([a-z]+)'/g) ?? []) expect(privacy).toContain(key.match(/'(.+)'/)[1]);
+    expect(privacy).toContain('https://flisk.si/terms/');
+  });
+
+  test('the privacy page is reachable from the sidebar and by its address', () => {
+    expect(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8')).toContain('href="/privacy"');
+    expect(app).toContain("path === '/privacy'");
+  });
+
+  test('the privacy page does not claim more than the code does', () => {
+    expect(privacy).not.toMatch(/GDPR compliant|COPPA|ECA Digital compliant/i);
+  });
+});
