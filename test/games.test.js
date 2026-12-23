@@ -106,6 +106,14 @@ describe('sign-in', () => {
   });
 });
 
+describe('app.js', () => {
+  // The other tests read app.js as text, so a syntax error in it would pass them and leave every page empty.
+  test('parses', () => {
+    const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+    expect(() => new Bun.Transpiler({ loader: 'js' }).transformSync(app)).not.toThrow();
+  });
+});
+
 describe('player', () => {
   const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
   test('a game that plays here never links out to its site; only one that blocks framing does', () => {
