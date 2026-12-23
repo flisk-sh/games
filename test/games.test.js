@@ -127,30 +127,17 @@ describe('player', () => {
   });
 });
 
-describe('the report link and the privacy page', () => {
-  const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
-  const privacy = app.slice(app.indexOf('function privacy()'), app.indexOf('function render()'));
+describe('the report link and the privacy notice', () => {
+  const read = (p) => readFileSync(new URL(`../public/${p}`, import.meta.url), 'utf8');
 
   test('every game page links to a report form that is in the repo', () => {
-    expect(app).toContain('template=report-game.yml');
+    expect(read('app.js')).toContain('template=report-game.yml');
     expect(existsSync(new URL('../.github/ISSUE_TEMPLATE/report-game.yml', import.meta.url))).toBe(true);
   });
 
-  test('the privacy page names every cookie and browser key the code uses, and links the shared terms', () => {
-    const worker = readFileSync(new URL('../src/index.js', import.meta.url), 'utf8');
-    for (const name of worker.match(/__Host-games_\w+/g)) expect(privacy).toContain(name);
-    for (const key of ['theme', 'saved:']) expect(privacy).toContain(key);
-    for (const key of app.match(/store\.set\('([a-z]+)'/g) ?? []) expect(privacy).toContain(key.match(/'(.+)'/)[1]);
-    expect(privacy).toContain('https://flisk.si/terms/');
-  });
-
-  test('the privacy page is reachable from the sidebar and by its address', () => {
-    expect(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8')).toContain('href="/privacy"');
-    expect(app).toContain("path === '/privacy'");
-  });
-
-  test('the privacy page does not claim more than the code does', () => {
-    expect(privacy).not.toMatch(/GDPR compliant|COPPA|ECA Digital compliant/i);
+  test('the privacy notice is the shared one on flisk.si, and the old address goes there', () => {
+    expect(read('index.html')).toContain('<a href="https://flisk.si/privacy/">');
+    expect(read('_redirects')).toContain('/privacy https://flisk.si/privacy/ 301');
   });
 });
 
@@ -159,7 +146,7 @@ describe('Flisk Sans', () => {
   const csp = read('_headers').split('\n').find((l) => l.trim().startsWith('content-security-policy:'));
   const directive = (name) => csp.split(';').map((d) => d.trim()).find((d) => d.startsWith(`${name} `));
 
-  // One HTML file serves every page kind: home, a game, feed, saved, how, privacy and the unknown-path fallback (single-page app).
+  // One HTML file serves every page kind: home, a game, feed, saved, how and the unknown-path fallback (single-page app).
   test('the one HTML shell loads the stylesheet before the site stylesheet', () => {
     const html = read('index.html');
     const link = '<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">';
@@ -180,7 +167,4 @@ describe('Flisk Sans', () => {
     expect(css).not.toContain('Inter');
   });
 
-  test('the privacy page says GitHub receives the visitor\'s IP address for the font', () => {
-    expect(read('app.js')).toMatch(/Flisk Sans, loads from GitHub \(raw\.githubusercontent\.com[^)]*\), so GitHub receives your IP address/);
-  });
 });

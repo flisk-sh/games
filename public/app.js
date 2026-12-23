@@ -206,25 +206,6 @@ function how() {
     el('a', { class: 'pill light', href: 'https://github.com/flisk-sh/games#add-a-game', target: '_blank', rel: 'noopener' }, '＋ Add a game'))];
 }
 
-// Written from the code: each key, cookie and outside request below is one this site makes. test/games.test.js checks the names.
-function privacy() {
-  const row = (what, where, long) => el('tr', {}, el('td', {}, what), el('td', {}, where), el('td', {}, long));
-  return [el('div', { class: 'prose' },
-    el('h1', {}, 'Privacy'),
-    el('p', {}, 'Games is run by Flisk. Who we are, your rights and the services we use are in the shared notice at '),
-    el('a', { href: 'https://flisk.si/terms/' }, 'flisk.si/terms'),
-    el('p', {}, 'Games lists browser games that other people host. When you open one here it runs in a frame on its author\'s site, under its author\'s rules: we do not control what it shows, stores or sends, and the list does not check for ads or tracking. To report one, press Report this game on its page.'),
-    el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'What'), el('th', {}, 'Where, and why'), el('th', {}, 'How long'))), el('tbody', {},
-      row('theme', 'Your browser\'s localStorage: light or dark. Never sent anywhere.', 'Until you clear it'),
-      row('saved:<your login>', 'Your browser\'s localStorage: the games you press Save on. Never sent anywhere.', 'Until you clear it'),
-      row('__Host-games_state', 'A cookie for 10 minutes while you sign in with GitHub. Needed for sign-in.', '10 minutes'),
-      row('__Host-games_session', 'A cookie, and a record in Cloudflare KV with your GitHub login, made only when you sign in. Needed to stay signed in.', '30 days, or until you sign out'),
-      row('Your address and browser details', 'Cloudflare serves this site and sees them. The analytics script from flisk.sh counts visits without cookies; the shared bar and footer come from flisk.si.', 'Set by those services'),
-      row('Typeface', 'The font, Flisk Sans, loads from GitHub (raw.githubusercontent.com, with its stylesheet from flisk.si), so GitHub receives your IP address.', 'Set by GitHub'),
-      row('Your address, to other sites', 'Your picture comes from github.com when you are signed in. A game\'s picture may load from its own site, and an opened game loads from its own site.', 'Their rules'))),
-    el('a', { class: 'pill light', href: '/', 'data-nav': '' }, 'Back to Games'))];
-}
-
 function render() {
   const path = location.pathname;
   const game = path.startsWith('/play/') ? games.find((g) => g.id === path.slice(6)) : null;
@@ -234,7 +215,6 @@ function render() {
   else if (path === '/feed') content = feed();
   else if (path === '/saved') content = [grid(games.filter((g) => isSaved(g.id) && matches(g)), 'Nothing saved yet', 'Press Save on a game to keep it here.')];
   else if (path === '/how') content = how();
-  else if (path === '/privacy') content = privacy();
   else content = [empty('Page not found', 'That game is not in the catalog.')];
   view.replaceChildren(...content);
   document.title = game ? `${game.title} · Games` : 'Games · Play in your browser';
