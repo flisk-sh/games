@@ -220,6 +220,7 @@ function privacy() {
       row('__Host-games_state', 'A cookie for 10 minutes while you sign in with GitHub. Needed for sign-in.', '10 minutes'),
       row('__Host-games_session', 'A cookie, and a record in Cloudflare KV with your GitHub login, made only when you sign in. Needed to stay signed in.', '30 days, or until you sign out'),
       row('Your address and browser details', 'Cloudflare serves this site and sees them. The analytics script from flisk.sh counts visits without cookies; the shared bar and footer come from flisk.si.', 'Set by those services'),
+      row('Typeface', 'The font, Flisk Sans, loads from GitHub (raw.githubusercontent.com, with its stylesheet from flisk.si), so GitHub receives your IP address.', 'Set by GitHub'),
       row('Your address, to other sites', 'Your picture comes from github.com when you are signed in. A game\'s picture may load from its own site, and an opened game loads from its own site.', 'Their rules')))),
     el('a', { class: 'pill light', href: '/', 'data-nav': '' }, 'Back to Games'))];
 }

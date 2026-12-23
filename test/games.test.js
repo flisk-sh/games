@@ -145,3 +145,34 @@ describe('the report link and the privacy page', () => {
     expect(privacy).not.toMatch(/GDPR compliant|COPPA|ECA Digital compliant/i);
   });
 });
+
+describe('Flisk Sans', () => {
+  const read = (p) => readFileSync(new URL(`../public/${p}`, import.meta.url), 'utf8');
+  const csp = read('_headers').split('\n').find((l) => l.trim().startsWith('content-security-policy:'));
+  const directive = (name) => csp.split(';').map((d) => d.trim()).find((d) => d.startsWith(`${name} `));
+
+  // One HTML file serves every page kind: home, a game, feed, saved, how, privacy and the unknown-path fallback (single-page app).
+  test('the one HTML shell loads the stylesheet before the site stylesheet', () => {
+    const html = read('index.html');
+    const link = '<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">';
+    expect(html).toContain(link);
+    expect(html.indexOf(link)).toBeLessThan(html.indexOf('<link rel="stylesheet" href="/style.css">'));
+  });
+
+  test('the CSP allows the stylesheet from flisk.si and the font files from GitHub, and no other font host', () => {
+    expect(directive('style-src')).toContain('https://flisk.si');
+    expect(directive('font-src')).toBe('font-src https://raw.githubusercontent.com');
+    expect(csp).not.toMatch(/googleapis|gstatic/);
+  });
+
+  test('the text font is Flisk Sans, headings are 450, and Inter is gone', () => {
+    const css = read('style.css');
+    expect(css).toMatch(/body \{[^}]*font:400 15px\/1\.5 "Flisk Sans",system-ui/);
+    expect(css).toMatch(/h1, h2, h3 \{ font-weight:450; letter-spacing:-\.016em \}/);
+    expect(css).not.toContain('Inter');
+  });
+
+  test('the privacy page says GitHub receives the visitor\'s IP address for the font', () => {
+    expect(read('app.js')).toMatch(/Flisk Sans, loads from GitHub \(raw\.githubusercontent\.com[^)]*\), so GitHub receives your IP address/);
+  });
+});
