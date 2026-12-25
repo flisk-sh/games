@@ -1,6 +1,7 @@
 // games.flisk.si: static gallery from public/ plus GitHub sign-in through login.flisk.si (flisk-sh/login).
 // No GitHub app and no secret here: the login token is checked with a public key, and sessions live in KV
 // under a random id, so signing out really ends them.
+import { placeAnswer } from './ads.js';
 import { verifyLoginToken } from './login-token.js';
 
 const SESSION = '__Host-games_session';
@@ -55,8 +56,9 @@ export async function handle(req, env, deps = {}) {
   }
 
   if (url.pathname === '/api/me') {
-    const user = validSid ? await env.SESSIONS.get(sid, 'json') : null;
-    return json({ user: user ? { login: user.login } : null });
+    // Every page asks this once, so the card for the list comes with it.
+    const [user, ad] = await Promise.all([validSid ? env.SESSIONS.get(sid, 'json') : null, placeAnswer(deps)]);
+    return json({ user: user ? { login: user.login } : null, ad });
   }
 
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/auth/')) return json({ error: 'not found' }, 404);
