@@ -29,6 +29,18 @@ describe('catalog.json', () => {
   });
 });
 
+describe('llms.txt', () => {
+  test('is a text file that names only fields every game has', () => {
+    const text = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8');
+    expect(text).toStartWith('# Flisk Games');
+    expect(text).not.toContain('<!doctype');
+    const line = text.split('\n').find((l) => l.includes('catalog.json'));
+    const fields = [...line.matchAll(/`(\w+)`/g)].map((m) => m[1]);
+    expect(fields.length).toBeGreaterThan(0);
+    for (const g of catalog) for (const f of fields) expect(g).toHaveProperty(f);
+  });
+});
+
 describe('analytics', () => {
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');

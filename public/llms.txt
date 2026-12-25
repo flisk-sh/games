@@ -1,0 +1,18 @@
+# Flisk Games
+
+> Browser games and playable pages, free to play. Each game opens at https://games.flisk.si/play/<id>.
+
+## Pages
+
+- [All games](https://games.flisk.si/): every game, with a filter for each category
+- [The list as JSON](https://games.flisk.si/catalog.json): `id`, `title`, `author`, `url`, `category`, `description` and `added` for each game
+
+## Add or report a game
+
+- [How to add a game](https://github.com/flisk-sh/games#add-a-game): one pull request with one entry in the list
+- [How to report a game](https://github.com/flisk-sh/games#report-a-game): the button on the game's page
+
+## Optional
+
+- [Source](https://github.com/flisk-sh/games)
+- [Privacy](https://flisk.si/privacy/)
