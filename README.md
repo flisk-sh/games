@@ -25,6 +25,8 @@ Every game page has a Report this game button. It opens the `report-game` issue 
 
 The home page shows one card after the first 8 games: a partner's, or ours when there is none. It comes from [flisk-sh/ads](https://github.com/flisk-sh/ads) (`public/ad.js`), is labelled, and is never on a game's page. The visitor's browser asks at most once an hour, without cookies. If the answer takes longer than a second, there is no card.
 
+Each game's page also asks its author "Is this your game?" and links to the exchange, except for games on flisk.si.
+
 ## Sign-in
 
 GitHub sign-in goes through [flisk-sh/login](https://github.com/flisk-sh/login). This repo holds no secrets: it checks the login token with a public key and keeps sessions in Cloudflare KV. Saved games stay in the visitor's browser.

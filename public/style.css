@@ -62,6 +62,9 @@ body.playing-max { overflow:hidden }
 .watch h1 { margin:18px 0 8px; font-size:30px }
 .actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
 .spacer { flex:1 }
+.invite { color:var(--muted) }
+.invite b { color:var(--text); font-weight:600 }
+.invite a { color:var(--text); text-decoration:underline }
 .about { background:var(--panel); border-radius:16px; padding:18px 20px }
 .next h2 { margin:0 0 14px; font-size:20px }
 .next .card { display:grid; grid-template-columns:170px minmax(0,1fr); gap:14px; margin-bottom:16px }

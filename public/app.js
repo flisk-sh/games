@@ -184,6 +184,13 @@ async function share(game) {
   } catch {}
 }
 
+// For the author, who may find their game here: a way into the ad exchange. Not on the games we host ourselves.
+function invitation(game) {
+  if (host(game.url).endsWith('.flisk.si')) return null;
+  return el('p', { class: 'invite' }, el('b', {}, 'Is this your game?'), ' Show our small card on your site, and we show yours in our list of games. It is free. ',
+    el('a', { href: 'https://ads.flisk.si/', target: '_blank', rel: 'noopener' }, 'Get your game shown'));
+}
+
 function play(game) {
   const frame = player(game);
   const saveLabel = () => [icon(isSaved(game.id) ? 'saved' : 'save'), isSaved(game.id) ? 'Saved' : 'Save'];
@@ -203,7 +210,8 @@ function play(game) {
         save,
         el('a', { class: 'pill', href: `https://github.com/flisk-sh/games/issues/new?template=report-game.yml&title=${encodeURIComponent(`Report: ${game.id}`)}&game=${encodeURIComponent(`${location.origin}/play/${game.id}`)}`, target: '_blank', rel: 'noopener', title: 'Tell us this game is illegal, copied, shows personal data or is not safe for children' }, 'Report this game')),
       el('p', { class: 'about' }, game.description),
-      game.post && el('p', { class: 'credit' }, `Made and hosted by ${game.author}. Listed from their post, not made by Flisk.`)),
+      game.post && el('p', { class: 'credit' }, `Made and hosted by ${game.author}. Listed from their post, not made by Flisk.`),
+      invitation(game)),
     el('div', { class: 'next' },
       el('h2', {}, 'Up next'),
       ...others.map(card)))];
