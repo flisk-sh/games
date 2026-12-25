@@ -210,3 +210,11 @@ test('every game page by somebody else invites its author to the ad exchange', (
   expect(app).toContain("if (host(game.url).endsWith('.flisk.si')) return null;");
   expect(app).toContain("href: 'https://ads.flisk.si/', target: '_blank', rel: 'noopener' }, 'Get your game shown'");
 });
+
+// A path with no file answers with the home page (single-page application), so these two need a real file (#61).
+test('llms.txt and robots.txt are text, not the home page', () => {
+  const read = (name) => readFileSync(new URL(`../public/${name}`, import.meta.url), 'utf8');
+  expect(read('llms.txt')).toStartWith('# Flisk Games\n');
+  expect(read('llms.txt')).toContain('https://games.flisk.si/catalog.json');
+  expect(read('robots.txt')).toStartWith('User-agent: *');
+});

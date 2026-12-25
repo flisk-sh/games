@@ -1,0 +1,14 @@
+# Flisk Games
+
+> Browser games and playable pages, free to play. No download and no account needed. Each game belongs to its author and is hosted by them.
+
+## Read the list
+
+- [All games](https://games.flisk.si/catalog.json): JSON with `id`, `title`, `author`, `url`, `category`, `description`, `added` and `embed` for each game.
+- One game's page: `https://games.flisk.si/play/<id>`.
+
+## Links
+
+- [Home](https://games.flisk.si/)
+- [Add a game](https://github.com/flisk-sh/games#add-a-game): a pull request with one entry in the list.
+- [Privacy](https://games.flisk.si/privacy)
