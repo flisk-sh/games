@@ -811,5 +811,16 @@
     "description": "A 3D shooter for phones and desktops: 30 solo missions on a chain of islands, 3v3 matches and co-op for up to six with an invite link. Free, with ads.",
     "added": "2026-12-24",
     "embed": false
+  },
+  {
+    "id": "sundial-strait",
+    "title": "Sundial Strait",
+    "author": "Lz020316",
+    "url": "https://lz020316.github.io/sundial-strait/#daily",
+    "thumb": "https://lz020316.github.io/sundial-strait/banner.png",
+    "category": "Gaming",
+    "description": "Take the ferry to the lighthouse using every route exactly once. Each crossing flips day to night or back again. A free daily puzzle with no ads or sign-up.",
+    "added": "2026-12-25",
+    "embed": false
   }
 ]
