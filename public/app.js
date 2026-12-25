@@ -1,4 +1,4 @@
-import { AFTER, https, loadAd } from '/ad.js';
+import { AFTER, https, pickAd } from '/ad.js';
 
 const $ = (sel) => document.querySelector(sel);
 const view = $('#view');
@@ -286,8 +286,11 @@ $('#theme').addEventListener('click', () => {
   store.set('theme', next);
 });
 
-loadAd().then((c) => { ad = c; if (ad && games.length && location.pathname === '/') render(); });
-const me = fetch('/api/me').then((r) => r.json()).then((d) => d.user).catch(() => null);
+const me = fetch('/api/me').then((r) => r.json()).then((d) => {
+  ad = pickAd(d.ad);
+  if (ad && games.length && location.pathname === '/') render();
+  return d.user;
+}).catch(() => null);
 try {
   games = await fetch('/catalog.json').then((r) => r.json());
   render();

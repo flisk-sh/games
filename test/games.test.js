@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { handle, safePath } from '../src/index.js';
-import { loadAd, pickAd } from '../public/ad.js';
+import { pickAd } from '../public/ad.js';
+import { placeAnswer } from '../src/ads.js';
 
 const catalog = JSON.parse(readFileSync(new URL('../public/catalog.json', import.meta.url)));
 
@@ -69,7 +70,8 @@ const env = {
     delete: async (k) => void kv.delete(k),
   },
 };
-const call = (path, init) => handle(new Request(`https://games.flisk.si${path}`, init), env);
+const offline = async () => { throw new Error('no test may ask a live site'); };
+const call = (path, init) => handle(new Request(`https://games.flisk.si${path}`, init), env, { fetch: offline });
 const cookiePair = (res, name) => res.headers.getSetCookie().find((c) => c.startsWith(`${name}=`)).split(';')[0];
 
 async function start(next = '/saved') {
@@ -184,19 +186,42 @@ describe('the card from the ad exchange', () => {
     expect(pickAd({ cards: [{ ...partner('a'), link: 'javascript:alert(1)' }, { ...partner('b'), image: 'http://b.example/x.png' }], own }).id).toBe('own');
     expect(pickAd({ cards: [null, {}], own: null })).toBeNull();
   });
+  // Cloudflare's cache in one location, on a pretend clock.
+  const location = () => {
+    const kept = new Map(), clock = { t: 0 };
+    return { clock, match: async (k) => { const e = kept.get(k); return e && clock.t < e.until ? new Response(e.body) : undefined; },
+      put: async (k, r) => { kept.set(k, { body: await r.text(), until: clock.t + Number(/max-age=(\d+)/.exec(r.headers.get('cache-control'))[1]) }); } };
+  };
   test('no card when ads.flisk.si is down or answers something else', async () => {
-    expect(await loadAd(async () => { throw new Error('down'); })).toBeNull();
-    expect(await loadAd(answers({}, { status: 500 }))).toBeNull();
-    expect(await loadAd(async () => new Response('<html>'))).toBeNull();
-    expect((await loadAd(answers({ cards: [], own }))).id).toBe('own');
+    for (const fetch of [async () => { throw new Error('down'); }, answers({}, { status: 500 }), async () => new Response('<html>'), answers({})]) {
+      expect(pickAd(await placeAnswer({ fetch, cache: undefined }))).toBeNull();
+    }
   });
-  test('it asks without cookies, waits a second at most, and the CSP allows it', async () => {
-    let asked;
-    await loadAd(async (url, init) => { asked = { url, init }; return Response.json({}); });
-    expect(asked.init.credentials).toBe('omit');
-    expect(asked.init.signal).toBeInstanceOf(AbortSignal);
+  test('a hundred visits ask the exchange once, and a new partner shows by itself within the hour', async () => {
+    const cache = location();
+    let cards = [], asked = 0;
+    const fetch = async (url, init) => { asked++; expect(init.signal).toBeInstanceOf(AbortSignal); return Response.json({ place: 'games-list', cards, own }); };
+    const visit = async () => (await handle(new Request('https://games.flisk.si/api/me'), env, { fetch, cache })).json();
+    for (let i = 0; i < 100; i++) expect(pickAd((await visit()).ad).id).toBe('own');
+    expect(asked).toBe(1);
+    cards = [partner('a')];
+    cache.clock.t = 3601;
+    expect(pickAd((await visit()).ad).id).toBe('a');
+    expect(asked).toBe(2);
+  });
+  test('a broken answer is not asked for again for ten minutes, and sign-in works without the exchange', async () => {
+    const cache = location();
+    let asked = 0;
+    const fetch = async () => { asked++; throw new Error('down'); };
+    const visit = async () => (await handle(new Request('https://games.flisk.si/api/me'), env, { fetch, cache })).json();
+    expect(await visit()).toEqual({ user: null, ad: null });
+    await visit();
+    expect(asked).toBe(1);
+  });
+  test('the browser itself never asks the exchange', () => {
     const csp = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
-    expect(csp.match(/connect-src[^;]*/)[0]).toContain(new URL(asked.url).origin);
+    expect(csp.match(/connect-src[^;]*/)[0]).not.toContain('ads.flisk.si');
+    expect(readFileSync(new URL('../public/ad.js', import.meta.url), 'utf8')).not.toContain('fetch(');
   });
   test('it is marked as sponsored and is only on the home list', () => {
     const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
