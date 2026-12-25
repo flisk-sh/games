@@ -1,3 +1,5 @@
+import { AFTER, https, loadAd } from '/ad.js';
+
 const $ = (sel) => document.querySelector(sel);
 const view = $('#view');
 
@@ -20,6 +22,7 @@ const store = {
 let games = [];
 let user = null;
 let category = 'All';
+let ad = null; // one card for the whole visit, so it does not change while somebody types
 
 const savedKey = () => `saved:${user?.login || ''}`;
 const isSaved = (id) => store.get(savedKey(), []).includes(id);
@@ -54,6 +57,19 @@ function card(game) {
         el('p', {}, `${game.category} · ${host(game.url)}`))));
 }
 
+// A partner's card, or ours. It looks like the games around it, says what it is, and never shows on a game's page.
+function adCard(c) {
+  const out = { href: c.link, target: '_blank', rel: 'sponsored noopener' };
+  return el('div', { class: 'card ad' },
+    el('a', { ...out, tabindex: '-1', 'aria-hidden': 'true' }, el('img', { class: 'thumb', src: c.image, alt: '', loading: 'lazy' })),
+    el('div', { class: 'meta' },
+      el('span', { class: 'avatar' }, c.by[0]),
+      el('div', {},
+        el('h3', {}, el('a', out, c.title)),
+        el('p', {}, c.text),
+        el('p', {}, el('b', { class: 'label' }, c.label), ` · ${c.by}`, https(c.report) && ' · ', https(c.report) && el('a', { class: 'report', href: c.report, target: '_blank', rel: 'noopener' }, 'Report')))));
+}
+
 const empty = (title, text) => el('div', { class: 'empty' }, el('h2', {}, title), el('p', {}, text));
 
 function grid(list, emptyTitle, emptyText) {
@@ -70,10 +86,12 @@ function home() {
   let list = games.filter(matches);
   if (category === 'New') list = [...list].sort((a, b) => b.added.localeCompare(a.added));
   else if (category !== 'All') list = list.filter((g) => g.category === category);
+  const shown = grid(list, 'No games found', 'Try another search or category.');
+  if (ad && category === 'All' && list.length > AFTER && !$('#search').value.trim()) shown.children[AFTER].before(adCard(ad));
   return [
     el('nav', { class: 'chips', 'aria-label': 'Categories' }, ...chips.map((name) =>
       el('button', { type: 'button', class: 'chip', 'aria-pressed': String(name === category), onclick: () => { category = name; render(); } }, name))),
-    grid(list, 'No games found', 'Try another search or category.'),
+    shown,
   ];
 }
 
@@ -203,6 +221,8 @@ function how() {
     el('p', {}, 'Games is a list of browser games and playable pages. Each one is hosted by its own author.'),
     el('p', {}, 'The whole catalog is one file, catalog.json. To add a game, open a pull request that adds an entry to it.'),
     el('p', {}, 'Sign in with GitHub to keep a saved list under your name. Saved games stay in this browser.'),
+    el('p', {}, 'One card in the list comes from another site or from Flisk, and says so. We show theirs and they show ours. Nobody pays, and we do not use what you play to choose it.'),
+    el('a', { class: 'pill', href: 'https://ads.flisk.si/', target: '_blank', rel: 'noopener' }, 'Get your site shown'),
     el('a', { class: 'pill light', href: 'https://github.com/flisk-sh/games#add-a-game', target: '_blank', rel: 'noopener' }, '＋ Add a game'))];
 }
 
@@ -258,6 +278,7 @@ $('#theme').addEventListener('click', () => {
   store.set('theme', next);
 });
 
+loadAd().then((c) => { ad = c; if (ad && games.length && location.pathname === '/') render(); });
 const me = fetch('/api/me').then((r) => r.json()).then((d) => d.user).catch(() => null);
 try {
   games = await fetch('/catalog.json').then((r) => r.json());

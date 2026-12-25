@@ -21,6 +21,10 @@ Open a pull request that adds one entry to [`public/catalog.json`](public/catalo
 
 Every game page has a Report this game button. It opens the `report-game` issue form (public: no email). A person reads it and decides; a game is taken off by a pull request that deletes its entry. Privacy: [games.flisk.si/privacy](https://games.flisk.si/privacy).
 
+## The card from the ad exchange
+
+The home page shows one card after the first 8 games: a partner's, or ours when there is none. It comes from [flisk-sh/ads](https://github.com/flisk-sh/ads) (`public/ad.js`), is labelled, and is never on a game's page. The visitor's browser asks at most once an hour, without cookies. If the answer takes longer than a second, there is no card.
+
 ## Sign-in
 
 GitHub sign-in goes through [flisk-sh/login](https://github.com/flisk-sh/login). This repo holds no secrets: it checks the login token with a public key and keeps sessions in Cloudflare KV. Saved games stay in the visitor's browser.

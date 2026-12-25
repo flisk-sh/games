@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { handle, safePath } from '../src/index.js';
+import { loadAd, pickAd } from '../public/ad.js';
 
 const catalog = JSON.parse(readFileSync(new URL('../public/catalog.json', import.meta.url)));
 
@@ -167,4 +168,39 @@ describe('Flisk Sans', () => {
     expect(css).not.toContain('Inter');
   });
 
+});
+
+describe('the card from the ad exchange', () => {
+  const partner = (n) => ({ id: n, title: `Site ${n}`, text: 'A line', link: `https://${n}.example/`, image: 'https://ads.flisk.si/i/1', by: `${n}.example`, label: 'Partner', report: 'https://ads.flisk.si/report?card=1' });
+  const own = { ...partner('own'), label: 'From Flisk' };
+  const answers = (body, init) => async () => Response.json(body, init);
+
+  test('every partner has the same chance, and ours shows when there is none', () => {
+    const cards = ['a', 'b', 'c'].map(partner);
+    expect([0, 0.4, 0.99].map((r) => pickAd({ cards, own }, () => r).id)).toEqual(['a', 'b', 'c']);
+    expect(pickAd({ cards: [], own }).label).toBe('From Flisk');
+  });
+  test('a link or a picture that is not https is never shown', () => {
+    expect(pickAd({ cards: [{ ...partner('a'), link: 'javascript:alert(1)' }, { ...partner('b'), image: 'http://b.example/x.png' }], own }).id).toBe('own');
+    expect(pickAd({ cards: [null, {}], own: null })).toBeNull();
+  });
+  test('no card when ads.flisk.si is down or answers something else', async () => {
+    expect(await loadAd(async () => { throw new Error('down'); })).toBeNull();
+    expect(await loadAd(answers({}, { status: 500 }))).toBeNull();
+    expect(await loadAd(async () => new Response('<html>'))).toBeNull();
+    expect((await loadAd(answers({ cards: [], own }))).id).toBe('own');
+  });
+  test('it asks without cookies, waits a second at most, and the CSP allows it', async () => {
+    let asked;
+    await loadAd(async (url, init) => { asked = { url, init }; return Response.json({}); });
+    expect(asked.init.credentials).toBe('omit');
+    expect(asked.init.signal).toBeInstanceOf(AbortSignal);
+    const csp = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
+    expect(csp.match(/connect-src[^;]*/)[0]).toContain(new URL(asked.url).origin);
+  });
+  test('it is marked as sponsored and is only on the home list', () => {
+    const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+    expect(app).toContain("rel: 'sponsored noopener'");
+    expect(app.match(/adCard\(ad\)/g)).toHaveLength(1);
+  });
 });
