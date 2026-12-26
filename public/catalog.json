@@ -1169,5 +1169,20 @@
     "description": "Take the ferry to the lighthouse using every route exactly once. Each crossing flips day to night or back again. A free daily puzzle with no ads or sign-up.",
     "added": "2026-12-25",
     "embed": false
+  },
+  {
+    "id": "mergesaw",
+    "title": "Mergesaw",
+    "author": "Mergesaw",
+    "url": "https://mergesaw.com/",
+    "thumb": "https://mergesaw.com/assets/mergesaw/og-default.jpg",
+    "category": "Puzzle",
+    "kind": "puzzle/merge",
+    "play": [
+      "daily"
+    ],
+    "description": "Swap tiles to rebuild a picture as fast as you can. Matching neighbours join and move together. The daily puzzle is free without an account. Replaying other puzzles can cost gems.",
+    "added": "2026-12-26",
+    "embed": false
   }
 ]
