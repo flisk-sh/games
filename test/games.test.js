@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { handle, safePath } from '../src/index.js';
 import { pickAd } from '../public/ad.js';
+import { canonicalOf } from '../public/address.js';
 import { placeAnswer } from '../src/ads.js';
 
 const catalog = JSON.parse(readFileSync(new URL('../public/catalog.json', import.meta.url)));
@@ -270,4 +271,14 @@ test('llms.txt and robots.txt are text, not the home page', () => {
   expect(read('llms.txt')).toStartWith('# Flisk Games\n');
   expect(read('llms.txt')).toContain('https://games.flisk.si/catalog.json');
   expect(read('robots.txt')).toStartWith('User-agent: *');
+});
+
+test('each page names its own address for search engines, and never the home page\'s', () => {
+  expect(canonicalOf('/', null)).toBe('https://games.flisk.si/');
+  expect(canonicalOf('/how', null)).toBe('https://games.flisk.si/how');
+  expect(canonicalOf('/play/koi/', { id: 'koi' })).toBe('https://games.flisk.si/play/koi');
+  for (const path of ['/saved', '/feed', '/play/unknown', '/nope']) expect(canonicalOf(path, null)).toBe('');
+  // The same HTML goes out for every path, so nothing in it may name one page.
+  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  expect(html).not.toMatch(/og:url|rel="canonical"/);
 });

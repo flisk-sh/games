@@ -1,4 +1,5 @@
 import { AFTER, https, pickAd } from '/ad.js';
+import { canonicalOf } from '/address.js';
 
 const $ = (sel) => document.querySelector(sel);
 const view = $('#view');
@@ -267,6 +268,9 @@ function render() {
   else content = [empty('Page not found', 'That game is not in the catalog.')];
   view.replaceChildren(...content);
   document.title = game ? `${game.title} · Games` : 'Games · Play in your browser';
+  document.querySelector('link[rel=canonical]')?.remove();
+  const address = canonicalOf(path, game);
+  if (address) document.head.append(el('link', { rel: 'canonical', href: address }));
   document.body.classList.toggle('watching', Boolean(game));
   for (const a of document.querySelectorAll('aside a[data-nav]')) a.toggleAttribute('aria-current', a.getAttribute('href') === path);
 }
