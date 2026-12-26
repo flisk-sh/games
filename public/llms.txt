@@ -4,7 +4,8 @@
 
 ## Read the list
 
-- [All games](https://games.flisk.si/catalog.json): JSON with `id`, `title`, `author`, `url`, `category`, `description`, `added` and `embed` for each game.
+- [All games](https://games.flisk.si/catalog.json): JSON with `id`, `title`, `author`, `url`, `category`, `kind`, `about`, `play`, `madeWith`, `description`, `added` and `embed` for each game.
+- [What the labels mean](https://games.flisk.si/kinds.json): every kind of game, and the words for `about` and `play`.
 - One game's page: `https://games.flisk.si/play/<id>`.
 
 ## Links

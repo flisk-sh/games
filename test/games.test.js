@@ -30,6 +30,34 @@ describe('catalog.json', () => {
   });
 });
 
+describe('labels (docs/adr/0001)', () => {
+  const { kinds, about, play } = JSON.parse(readFileSync(new URL('../public/kinds.json', import.meta.url)));
+
+  test('every game says what kind of game it is, with labels from public/kinds.json', () => {
+    for (const g of catalog) {
+      const [top, sub, ...more] = String(g.kind).split('/');
+      if (!kinds[top]?.kinds[sub] || more.length) throw new Error(`${g.id}: "kind" is "${g.kind}". Take one from public/kinds.json, like "puzzle/merge". None fits? Add it there in the same pull request.`);
+      expect([g.id, g.category]).toEqual([g.id, kinds[top].label]);
+      for (const [field, words] of Object.entries({ about, play })) {
+        if (g[field] === undefined) continue;
+        expect([g.id, g[field].length > 0 && g[field].length <= 3 && new Set(g[field]).size === g[field].length]).toEqual([g.id, true]);
+        for (const w of g[field]) if (!Object.hasOwn(words, w)) throw new Error(`${g.id}: "${w}" is not a "${field}" word in public/kinds.json.`);
+      }
+    }
+  });
+
+  test('a kind is never the name of a model or a word that says nothing', () => {
+    const labels = Object.values(kinds).flatMap((k) => [k.label, ...Object.values(k.kinds)]);
+    for (const l of labels) expect(l).not.toMatch(/gpt|claude|gemini|opus|^gaming$|^entertainment$|^games?$/i);
+  });
+
+  test('every label has a game, so no filter is empty', () => {
+    const used = new Set(catalog.flatMap((g) => [g.kind, ...(g.about ?? []), ...(g.play ?? [])]));
+    for (const [top, k] of Object.entries(kinds)) for (const sub of Object.keys(k.kinds)) expect([`${top}/${sub}`, used.has(`${top}/${sub}`)]).toEqual([`${top}/${sub}`, true]);
+    for (const w of [...Object.keys(about), ...Object.keys(play)]) expect([w, used.has(w)]).toEqual([w, true]);
+  });
+});
+
 describe('analytics', () => {
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');

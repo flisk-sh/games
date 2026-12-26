@@ -21,7 +21,10 @@ const store = {
 
 let games = [];
 let user = null;
-let category = 'All';
+let category = 'All'; // a kind, 'New', or 'All'
+let part = ''; // a smaller kind inside it
+let made = ''; // the model that made the game
+let kinds = {}; // kinds.json: what each label means (docs/adr/0001)
 let ad = null; // one card for the whole visit, so it does not change while somebody types
 
 const savedKey = () => `saved:${user?.login || ''}`;
@@ -46,6 +49,13 @@ function thumb(game, props = {}) {
   return el('img', { class: 'thumb', src: game.thumb, alt: '', referrerpolicy: 'no-referrer', ...props });
 }
 
+// "Puzzle: Merge". A game made before the labels loaded, or with a new one, falls back to its category.
+function kindName(game) {
+  const [top, sub] = String(game.kind || '').split('/');
+  const name = kinds[top]?.kinds[sub];
+  return name ? `${kinds[top].label}: ${name}` : game.category;
+}
+
 function card(game) {
   return el('a', { class: 'card', href: `/play/${game.id}`, 'data-nav': '', onpointerenter: () => warm(game), ontouchstart: () => warm(game) },
     thumb(game, { loading: 'lazy' }),
@@ -54,7 +64,7 @@ function card(game) {
       el('div', {},
         el('h3', {}, game.title),
         el('p', {}, game.author),
-        el('p', {}, `${game.category} · ${host(game.url)}`))));
+        el('p', {}, `${kindName(game)} · ${host(game.url)}`))));
 }
 
 // A partner's card, or ours. It looks like the games around it, says what it is, and never shows on a game's page.
@@ -78,19 +88,30 @@ function grid(list, emptyTitle, emptyText) {
 
 function matches(game) {
   const q = $('#search').value.trim().toLowerCase();
-  return !q || `${game.title} ${game.author} ${game.category} ${game.description}`.toLowerCase().includes(q);
+  return !q || `${game.title} ${game.author} ${kindName(game)} ${(game.about || []).join(' ')} ${game.madeWith || ''} ${game.description}`.toLowerCase().includes(q);
 }
 
 function home() {
-  const chips = ['All', 'New', ...new Set(games.map((g) => g.category))];
+  const top = (g) => String(g.kind || '').split('/')[0];
+  const has = (list, of) => (name) => list.some((g) => of(g) === name);
+  const chip = (name, pressed, onclick) => el('button', { type: 'button', class: 'chip', 'aria-pressed': String(pressed), onclick: () => { onclick(); render(); } }, name);
+  const row = (label, chips) => el('nav', { class: 'chips', 'aria-label': label }, ...chips);
   let list = games.filter(matches);
   if (category === 'New') list = [...list].sort((a, b) => b.added.localeCompare(a.added));
-  else if (category !== 'All') list = list.filter((g) => g.category === category);
+  else if (category !== 'All') list = list.filter((g) => top(g) === category && (!part || g.kind === `${category}/${part}`));
+  const models = [...new Set(list.map((g) => g.madeWith).filter(Boolean))];
+  if (!models.includes(made)) made = '';
+  if (made) list = list.filter((g) => g.madeWith === made);
+  const inside = kinds[category] ? Object.entries(kinds[category].kinds).filter(([k]) => has(games, (g) => g.kind)(`${category}/${k}`)) : [];
   const shown = grid(list, 'No games found', 'Try another search or category.');
-  if (ad && category === 'All' && list.length > AFTER && !$('#search').value.trim()) shown.children[AFTER].before(adCard(ad));
+  if (ad && category === 'All' && !made && list.length > AFTER && !$('#search').value.trim()) shown.children[AFTER].before(adCard(ad));
   return [
-    el('nav', { class: 'chips', 'aria-label': 'Categories' }, ...chips.map((name) =>
-      el('button', { type: 'button', class: 'chip', 'aria-pressed': String(name === category), onclick: () => { category = name; render(); } }, name))),
+    row('Kinds of games', [
+      ...['All', 'New'].map((name) => chip(name, category === name, () => { category = name; part = ''; })),
+      ...Object.entries(kinds).filter(([k]) => has(games, top)(k)).map(([k, v]) => chip(v.label, category === k, () => { category = k; part = ''; })),
+    ]),
+    inside.length > 1 && row(`Kinds of ${kinds[category].label}`, inside.map(([k, name]) => chip(name, part === k, () => { part = part === k ? '' : k; }))),
+    models.length > 0 && row('Made with', models.map((name) => chip(`Made with ${name}`, made === name, () => { made = made === name ? '' : name; }))),
     shown,
   ];
 }
@@ -238,7 +259,7 @@ function render() {
   const path = location.pathname;
   const game = path.startsWith('/play/') ? games.find((g) => g.id === path.slice(6)) : null;
   let content;
-  if (path === '/') content = home();
+  if (path === '/') content = home().filter(Boolean);
   else if (game) content = play(game);
   else if (path === '/feed') content = feed();
   else if (path === '/saved') content = [grid(games.filter((g) => isSaved(g.id) && matches(g)), 'Nothing saved yet', 'Press Save on a game to keep it here.')];
@@ -292,7 +313,8 @@ const me = fetch('/api/me').then((r) => r.json()).then((d) => {
   return d.user;
 }).catch(() => null);
 try {
-  games = await fetch('/catalog.json').then((r) => r.json());
+  // Without the labels the page still lists every game, only without the filters.
+  [games, { kinds }] = await Promise.all([fetch('/catalog.json').then((r) => r.json()), fetch('/kinds.json').then((r) => r.json()).catch(() => ({ kinds: {} }))]);
   render();
 } catch {
   view.replaceChildren(empty('Could not load the games', 'Reload the page to try again.'));
