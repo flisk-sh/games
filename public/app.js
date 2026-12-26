@@ -311,7 +311,10 @@ $('#theme').addEventListener('click', () => {
   store.set('theme', next);
 });
 
-const me = fetch('/api/me').then((r) => r.json()).then((d) => {
+// A game's page tells the exchange the kind of that game (its first kind, nothing about the visitor) in the same single request.
+const gameId = location.pathname.startsWith('/play/') ? location.pathname.slice(6) : '';
+const topic = gameId ? fetch('/catalog.json').then((r) => r.json()).then((list) => { const kind = list.find((g) => g.id === gameId)?.kind; return kind ? `?about=kind:${kind.split('/')[1] || ''}` : ''; }).catch(() => '') : Promise.resolve('');
+const me = topic.then((query) => fetch(`/api/me${query}`)).then((r) => r.json()).then((d) => {
   ad = pickAd(d.ad);
   if (ad && games.length && location.pathname === '/') render();
   return d.user;

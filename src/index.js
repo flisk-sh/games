@@ -57,7 +57,7 @@ export async function handle(req, env, deps = {}) {
 
   if (url.pathname === '/api/me') {
     // Every page asks this once, so the card for the list comes with it.
-    const [user, ad] = await Promise.all([validSid ? env.SESSIONS.get(sid, 'json') : null, placeAnswer(deps)]);
+    const [user, ad] = await Promise.all([validSid ? env.SESSIONS.get(sid, 'json') : null, placeAnswer({ ...deps, about: url.searchParams.get('about') })]);
     return json({ user: user ? { login: user.login } : null, ad });
   }
 

@@ -27,7 +27,7 @@ Every game page has a Report this game button. It opens the `report-game` issue 
 
 ## The card from the ad exchange
 
-The home page shows one card after the first 8 games: a partner's, or ours when there is none. It comes from [flisk-sh/ads](https://github.com/flisk-sh/ads) (`public/ad.js`), is labelled, and is never on a game's page. The Worker asks for all visitors together and keeps the answer for an hour in each Cloudflare location (`src/ads.js`). The card then comes with `/api/me`, which every page asks for anyway, so it adds no request for a visitor. A new partner shows by itself. If the exchange does not answer within a second, there is no card.
+The home page shows one card after the first 8 games: a partner's, or ours when there is none. It comes from [flisk-sh/ads](https://github.com/flisk-sh/ads) (`public/ad.js`), is labelled, and is never on a game's page. The Worker asks for all visitors together and keeps the answer for an hour in each Cloudflare location (`src/ads.js`). The card then comes with `/api/me`, which every page asks for anyway, so it adds no request for a visitor. On a game's page the same request carries that game's first kind (`?about=kind:racing`), so partners with a matching keyword come first: it describes the page, never the visitor, and is the same for everyone and cached per kind. A new partner shows by itself. If the exchange does not answer within a second, there is no card.
 
 Each game's page also asks its author "Is this your game?" and links to the exchange, except for games on flisk.si.
 

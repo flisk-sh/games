@@ -282,3 +282,19 @@ test('each page names its own address for search engines, and never the home pag
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   expect(html).not.toMatch(/og:url|rel="canonical"/);
 });
+
+describe('the topic of the game on screen', () => {
+  test('topicOf keeps a known shape and drops what Ads does not list', async () => {
+    const { topicOf } = await import('../src/ads.js');
+    expect(['kind:racing', 'play:friends', 'about:space'].map(topicOf)).toEqual(['kind:racing', 'play:friends', 'about:space']);
+    for (const bad of ['kind:shooter', 'kind:destruction', 'user:me', 'kind:', 'kind:a b', null, undefined, 'kind:racing&x=1']) expect(topicOf(bad)).toBe('');
+  });
+  test('/api/me?about= makes the same single request, with the topic, once an hour per topic', async () => {
+    const urls = [], store = new Map();
+    const cache = { match: async (k) => store.get(k)?.clone(), put: async (k, r) => { store.set(k, r); } };
+    const fetch = async (url) => { urls.push(String(url)); return Response.json({ cards: [], own: null }); };
+    const visit = (q) => handle(new Request(`https://games.flisk.si/api/me${q}`), env, { fetch, cache });
+    await visit('?about=kind:racing'); await visit('?about=kind:racing'); await visit('?about=kind:shooter'); await visit('');
+    expect(urls).toEqual(['https://ads.flisk.si/api/place/games-list?about=kind%3Aracing', 'https://ads.flisk.si/api/place/games-list']);
+  });
+});
