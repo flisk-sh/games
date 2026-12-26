@@ -1,4 +1,4 @@
-import { AFTER, https, pickAd } from '/ad.js';
+import { AFTER, https, LEAST, pickAd, pickFor, topicsOfList } from '/ad.js';
 import { canonicalOf } from '/address.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -27,6 +27,13 @@ let part = ''; // a smaller kind inside it
 let made = ''; // the model that made the game
 let kinds = {}; // kinds.json: what each label means (docs/adr/0001)
 let ad = null; // one card for the whole visit, so it does not change while somebody types
+let partners = null; // the whole answer of the exchange, for the list of a kind
+const kindAds = new Map(); // one card for each list of a kind, for the whole visit
+function kindAd() {
+  const key = `${category}/${part}`;
+  if (!kindAds.has(key)) kindAds.set(key, pickFor(partners, topicsOfList(kinds, category, part)));
+  return kindAds.get(key);
+}
 
 const savedKey = () => `saved:${user?.login || ''}`;
 const isSaved = (id) => store.get(savedKey(), []).includes(id);
@@ -105,7 +112,11 @@ function home() {
   if (made) list = list.filter((g) => g.madeWith === made);
   const inside = kinds[category] ? Object.entries(kinds[category].kinds).filter(([k]) => has(games, (g) => g.kind)(`${category}/${k}`)) : [];
   const shown = grid(list, 'No games found', 'Try another search or category.');
-  if (ad && category === 'All' && !made && list.length > AFTER && !$('#search').value.trim()) shown.children[AFTER].before(adCard(ad));
+  const plain = !made && !$('#search').value.trim(); // no card beside what somebody searched for
+  if (ad && category === 'All' && plain && list.length > AFTER) shown.children[AFTER].before(adCard(ad));
+  // In the list of a kind only a partner who chose that kind, after 8 games or at the end of a shorter list.
+  const fits = partners && kinds[category] && plain && list.length >= LEAST ? kindAd() : null;
+  if (fits) shown.insertBefore(adCard(fits), shown.children[AFTER] ?? null);
   return [
     row('Kinds of games', [
       ...['All', 'New'].map((name) => chip(name, category === name, () => { category = name; part = ''; })),
@@ -313,7 +324,8 @@ $('#theme').addEventListener('click', () => {
 
 const me = fetch('/api/me').then((r) => r.json()).then((d) => {
   ad = pickAd(d.ad);
-  if (ad && games.length && location.pathname === '/') render();
+  partners = d.ad;
+  if (d.ad && games.length && location.pathname === '/') render();
   return d.user;
 }).catch(() => null);
 try {

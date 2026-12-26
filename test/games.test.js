@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { handle, safePath } from '../src/index.js';
-import { pickAd } from '../public/ad.js';
+import { pickAd, pickFor, topicsOfList } from '../public/ad.js';
 import { canonicalOf } from '../public/address.js';
 import { placeAnswer } from '../src/ads.js';
 
@@ -251,6 +251,14 @@ describe('the card from the ad exchange', () => {
     const csp = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
     expect(csp.match(/connect-src[^;]*/)[0]).not.toContain('ads.flisk.si');
     expect(readFileSync(new URL('../public/ad.js', import.meta.url), 'utf8')).not.toContain('fetch(');
+  });
+  test('the list of a kind shows only a partner who chose that kind, and otherwise no card', () => {
+    const { kinds } = JSON.parse(readFileSync(new URL('../public/kinds.json', import.meta.url), 'utf8'));
+    const cards = [{ ...partner('a'), topics: ['about:sea'] }, { ...partner('b'), topics: ['kind:racing'] }, partner('old'), { ...partner('bad'), topics: 'kind:racing' }, { ...partner('evil'), topics: ['kind:racing'], link: 'javascript:1' }];
+    const by = (category, part, r = 0) => pickFor({ cards, own }, topicsOfList(kinds, category, part), () => r)?.id ?? null;
+    for (const r of [0, 0.5, 0.99]) expect([by('driving', 'racing', r), by('driving', '', r)]).toEqual(['b', 'b']);
+    expect([by('driving', 'flying'), by('puzzle', ''), by('New', '')]).toEqual([null, null, null]);
+    expect([pickFor(null, ['kind:racing']), pickFor({ cards: [], own }, ['kind:racing'])]).toEqual([null, null]);
   });
   test('it is marked as sponsored and is only on the home list', () => {
     const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
