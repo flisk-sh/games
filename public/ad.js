@@ -10,3 +10,15 @@ export function pickAd(answer, random = Math.random) {
   const cards = Array.isArray(answer?.cards) ? answer.cards.filter(usable) : [];
   return cards[Math.floor(random() * cards.length)] ?? (usable(answer?.own) ? answer.own : null);
 }
+
+export const LEAST = 3; // a list of a kind with fewer games gets no card
+
+/** The keywords that fit a list of games: "racing" for Racing, and every kind inside it for Driving and flying. */
+export const topicsOfList = (kinds, category, part = '') => (part ? [part] : Object.keys(kinds[category]?.kinds ?? {})).map((k) => `kind:${k}`);
+
+/** For the list of a kind: a partner whose keyword fits it, each of those with the same chance, else no card. Never ours.
+ * The answer is here already, so nobody is told which list a visitor opened (flisk-sh/ads docs/adr/0008). */
+export function pickFor(answer, topics, random = Math.random) {
+  const cards = (Array.isArray(answer?.cards) ? answer.cards : []).filter((c) => usable(c) && Array.isArray(c.topics) && c.topics.some((t) => topics.includes(t)));
+  return cards[Math.floor(random() * cards.length)] ?? null;
+}
