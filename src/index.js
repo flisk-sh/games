@@ -22,6 +22,15 @@ function redirect(location, cookies = []) {
 // Only a path on this site, so sign-in can never send the visitor elsewhere.
 export const safePath = (value) => (/^\/(?![/\\])[A-Za-z0-9/_-]*$/.test(value || '') ? value : '/');
 
+// The kinds of kinds.json, the whole list of topics a page may send. Read from our own files, so it is no request to anyone else.
+let kindList;
+async function knownKinds(env) {
+  try {
+    kindList ??= new Set(Object.values((await (await env.ASSETS.fetch(new Request('https://assets.invalid/kinds.json'))).json()).kinds).flatMap((g) => Object.keys(g.kinds)));
+  } catch { return new Set(); }
+  return kindList;
+}
+
 export async function handle(req, env, deps = {}) {
   const url = new URL(req.url);
   const origin = env.PUBLIC_ORIGIN;
@@ -57,7 +66,7 @@ export async function handle(req, env, deps = {}) {
 
   if (url.pathname === '/api/me') {
     // Every page asks this once, so the card for the list comes with it.
-    const [user, ad] = await Promise.all([validSid ? env.SESSIONS.get(sid, 'json') : null, placeAnswer({ ...deps, about: url.searchParams.get('about') })]);
+    const [user, ad] = await Promise.all([validSid ? env.SESSIONS.get(sid, 'json') : null, placeAnswer({ ...deps, about: url.searchParams.get('about'), kinds: await knownKinds(env) })]);
     return json({ user: user ? { login: user.login } : null, ad });
   }
 

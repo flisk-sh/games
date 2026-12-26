@@ -90,6 +90,7 @@ async function token(claims) {
 }
 const kv = new Map();
 const env = {
+  ASSETS: { fetch: async () => new Response(readFileSync(new URL('../public/kinds.json', import.meta.url))) },
   PUBLIC_ORIGIN: 'https://games.flisk.si',
   LOGIN_ORIGIN: 'https://login.flisk.si',
   LOGIN_PUBLIC_KEY: b64u(await crypto.subtle.exportKey('raw', pair.publicKey)),
@@ -284,17 +285,19 @@ test('each page names its own address for search engines, and never the home pag
 });
 
 describe('the topic of the game on screen', () => {
-  test('topicOf keeps a known shape and drops what Ads does not list', async () => {
+  test('topicOf passes only a short fixed list', async () => {
     const { topicOf } = await import('../src/ads.js');
-    expect(['kind:racing', 'play:friends', 'about:space'].map(topicOf)).toEqual(['kind:racing', 'play:friends', 'about:space']);
-    for (const bad of ['kind:shooter', 'kind:destruction', 'user:me', 'kind:', 'kind:a b', null, undefined, 'kind:racing&x=1']) expect(topicOf(bad)).toBe('');
+    const kinds = new Set(['racing', 'shooter']);
+    expect(['kind:racing', 'play:friends'].map((t) => topicOf(t, kinds))).toEqual(['kind:racing', 'play:friends']);
+    for (const bad of ['kind:shooter', 'kind:made-up', 'about:space', 'play:x', 'kind:', null, undefined, 'kind:racing&x=1']) expect(topicOf(bad, kinds)).toBe('');
+    expect(topicOf('kind:racing')).toBe('');
   });
   test('/api/me?about= makes the same single request, with the topic, once an hour per topic', async () => {
     const urls = [], store = new Map();
     const cache = { match: async (k) => store.get(k)?.clone(), put: async (k, r) => { store.set(k, r); } };
     const fetch = async (url) => { urls.push(String(url)); return Response.json({ cards: [], own: null }); };
     const visit = (q) => handle(new Request(`https://games.flisk.si/api/me${q}`), env, { fetch, cache });
-    await visit('?about=kind:racing'); await visit('?about=kind:racing'); await visit('?about=kind:shooter'); await visit('');
+    await visit('?about=kind:racing'); await visit('?about=kind:racing'); await visit('?about=kind:shooter'); await visit('?about=kind:made-up'); await visit('');
     expect(urls).toEqual(['https://ads.flisk.si/api/place/games-list?about=kind%3Aracing', 'https://ads.flisk.si/api/place/games-list']);
   });
 });

@@ -7,15 +7,19 @@ const WAIT = 1000;
 const SKIPPED = new Set(['kind:shooter', 'kind:survivor', 'kind:fighting', 'kind:brawler', 'kind:destruction']);
 const KEEP = 3600, KEEP_NOTHING = 600; // a broken answer is kept too, so that visitors do not wait again and again
 
-/** The topic of the page: `kind:<kind>`, `play:<word>` or `about:<subject>`, or '' for none. Never anything about the visitor. */
-export function topicOf(value) {
+const PLAY = new Set(['play:friends', 'play:daily', 'play:body']);
+
+/** The topic of the page, only from a short fixed list: `kind:<a kind in kinds.json>` or a play word. '' for anything else,
+ * so a made-up value never becomes a new address that no cache holds. Never anything about the visitor. */
+export function topicOf(value, kinds = new Set()) {
   const topic = String(value ?? '');
-  return /^(kind|play|about):[a-z0-9-]{1,40}$/.test(topic) && !SKIPPED.has(topic) ? topic : '';
+  if (SKIPPED.has(topic)) return '';
+  return PLAY.has(topic) || (topic.startsWith('kind:') && kinds.has(topic.slice(5))) ? topic : '';
 }
 
 /** { cards, own } as the exchange sent it, or null. The page checks each card before it shows one (public/ad.js). */
-export async function placeAnswer({ about = '', fetch = globalThis.fetch, cache = globalThis.caches?.default } = {}) {
-  const topic = topicOf(about);
+export async function placeAnswer({ about = '', kinds, fetch = globalThis.fetch, cache = globalThis.caches?.default } = {}) {
+  const topic = topicOf(about, kinds);
   const key = topic ? `${KEY}?about=${encodeURIComponent(topic)}` : KEY; // one cached answer per topic, the same for everyone
   try {
     const hit = await cache?.match(key);
