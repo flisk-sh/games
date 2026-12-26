@@ -12,7 +12,11 @@ Open a pull request that adds one entry to [`public/catalog.json`](public/catalo
 | `title`, `author`, `description` | Plain text. |
 | `url` | The game's `https` address. You host it. |
 | `thumb` | `/thumbs/<name>.png`, `.jpg` or `.webp`, or the `https` address of the game's own share picture (its `og:image`), loaded from the game's site. Leave it out and the card shows the title. |
-| `category` | One word or two. Each category becomes a filter. |
+| `kind` | What kind of game it is, from [`public/kinds.json`](public/kinds.json): `puzzle/merge`. None fits? Add one there in the same pull request. It becomes a filter. |
+| `category` | The first part of `kind` in words: `Puzzle`. |
+| `about` | Optional. Up to three words for what is in it, from the same file: `["space", "machines"]`. |
+| `play` | Optional, from the same file: `daily`, `friends`, `body`, `adult`. |
+| `madeWith` | Optional. The AI model that made it. This is never the kind. |
 | `added` | `YYYY-MM-DD`. |
 | `embed` | `true` to play inside Games. Use `false` if your site blocks framing (`x-frame-options` or CSP `frame-ancestors`); to allow it, add `https://games.flisk.si` to `frame-ancestors`. |
 | `post` | Optional. The `https://x.com/<user>/status/<id>` post where the author shared the game. The page then links it and says the game is the author's, not Flisk's. |

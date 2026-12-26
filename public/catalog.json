@@ -5,7 +5,12 @@
     "author": "Shounak Joshi",
     "url": "https://shounakjoshi88-a11y.github.io/",
     "thumb": "/thumbs/koi-pond.jpg",
-    "category": "Entertainment",
+    "category": "Explore",
+    "kind": "explore/walk",
+    "about": [
+      "nature",
+      "weather"
+    ],
     "description": "A pixel-art forest village you can walk, in 2D or 3D. Talk to the villagers, change the weather, toss a coin into the koi pond and find the hidden glints.",
     "added": "2026-11-27",
     "embed": true
@@ -16,7 +21,12 @@
     "author": "Run My Agents",
     "url": "https://run-my-agents.flisk.si/play",
     "thumb": "/thumbs/kitchen-rush.png",
-    "category": "Gaming",
+    "category": "Strategy",
+    "kind": "strategy/kitchen",
+    "about": [
+      "food",
+      "computers"
+    ],
     "description": "Hold out five minutes against bugs, flaky tests and red CI with up to three agent cooks. Free, in your browser.",
     "added": "2026-11-27",
     "embed": true
@@ -27,7 +37,11 @@
     "author": "spiderman-game.vercel.app",
     "url": "https://spiderman-game.vercel.app/",
     "thumb": "/thumbs/spider-man.jpg",
-    "category": "Gaming",
+    "category": "Explore",
+    "kind": "explore/open-world",
+    "about": [
+      "city"
+    ],
     "description": "THE CITY IS YOURS. Find your line. Catch a building. Keep the momentum.",
     "added": "2026-11-27",
     "embed": true
@@ -38,7 +52,8 @@
     "author": "NexoArcade",
     "url": "https://mujahidmn131.github.io/web-games/hex-merge/",
     "thumb": "/thumbs/hex-merge-puzzle.jpg",
-    "category": "Gaming",
+    "category": "Puzzle",
+    "kind": "puzzle/merge",
     "description": "Drop hex tiles, merge 3+ to build bigger tiles!",
     "added": "2026-12-02",
     "embed": true
@@ -49,7 +64,11 @@
     "author": "NexoArcade",
     "url": "https://mujahidmn131.github.io/web-games/sky-stack/",
     "thumb": "/thumbs/sky-high-stacker.jpg",
-    "category": "Gaming",
+    "category": "Arcade",
+    "kind": "arcade/timing",
+    "about": [
+      "buildings"
+    ],
     "description": "One-tap timing stacker - how high can you go?",
     "added": "2026-12-02",
     "embed": true
@@ -60,7 +79,11 @@
     "author": "NexoArcade",
     "url": "https://mujahidmn131.github.io/web-games/fruit-merge-drop/",
     "thumb": "/thumbs/fruit-merge-drop-watermelon-quest.jpg",
-    "category": "Gaming",
+    "category": "Puzzle",
+    "kind": "puzzle/merge",
+    "about": [
+      "food"
+    ],
     "description": "Drop fruits, merge pairs, grow the watermelon!",
     "added": "2026-12-02",
     "embed": true
@@ -71,7 +94,11 @@
     "author": "NexoArcade",
     "url": "https://mujahidmn131.github.io/web-games/coin-clicker-empire/",
     "thumb": "/thumbs/coin-clicker-empire.jpg",
-    "category": "Gaming",
+    "category": "Idle",
+    "kind": "idle/clicker",
+    "about": [
+      "money"
+    ],
     "description": "Tap the coin, buy earners, grow your empire!",
     "added": "2026-12-02",
     "embed": true
@@ -82,7 +109,11 @@
     "author": "NexoArcade",
     "url": "https://mujahidmn131.github.io/web-games/word-quest-daily/",
     "thumb": "/thumbs/word-quest-daily.jpg",
-    "category": "Gaming",
+    "category": "Puzzle",
+    "kind": "puzzle/word",
+    "play": [
+      "daily"
+    ],
     "description": "Guess the 5-letter word in 6 tries, every day!",
     "added": "2026-12-02",
     "embed": true
@@ -93,7 +124,8 @@
     "author": "NexoArcade",
     "url": "https://mujahidmn131.github.io/web-games/hoop-flick/",
     "thumb": "/thumbs/hoop-flick.jpg",
-    "category": "Gaming",
+    "category": "Sport",
+    "kind": "sport/basketball",
     "description": "Flick the ball, swish the hoop, beat the clock!",
     "added": "2026-12-02",
     "embed": true
@@ -104,7 +136,8 @@
     "author": "NexoArcade",
     "url": "https://mujahidmn131.github.io/web-games/neon-brick-breaker/",
     "thumb": "/thumbs/neon-brick-breaker-2.jpg",
-    "category": "Gaming",
+    "category": "Arcade",
+    "kind": "arcade/brick-breaker",
     "description": "Smash neon bricks, grab power-ups, beat the level!",
     "added": "2026-12-02",
     "embed": true
@@ -115,7 +148,11 @@
     "author": "NexoArcade",
     "url": "https://mujahidmn131.github.io/web-games/drift-race/",
     "thumb": "/thumbs/drift-race-2.jpg",
-    "category": "Gaming",
+    "category": "Driving and flying",
+    "kind": "driving/racing",
+    "about": [
+      "cars"
+    ],
     "description": "Dodge traffic, grab coins, chase the horizon!",
     "added": "2026-12-02",
     "embed": true
@@ -126,7 +163,11 @@
     "author": "NexoArcade",
     "url": "https://mujahidmn131.github.io/web-games/fruit-slice-frenzy/",
     "thumb": "/thumbs/fruit-slice-frenzy-2.jpg",
-    "category": "Gaming",
+    "category": "Arcade",
+    "kind": "arcade/slicing",
+    "about": [
+      "food"
+    ],
     "description": "Slice fruit, dodge bombs, beat the clock!",
     "added": "2026-12-02",
     "embed": true
@@ -137,7 +178,11 @@
     "author": "NexoArcade",
     "url": "https://mujahidmn131.github.io/web-games/star-blaster/",
     "thumb": "/thumbs/star-blaster-2.jpg",
-    "category": "Gaming",
+    "category": "Action",
+    "kind": "action/shooter",
+    "about": [
+      "space"
+    ],
     "description": "Blast alien waves, grab power-ups, beat the boss!",
     "added": "2026-12-02",
     "embed": true
@@ -148,7 +193,8 @@
     "author": "NexoArcade",
     "url": "https://mujahidmn131.github.io/web-games/jump-quest/",
     "thumb": "/thumbs/jump-quest.jpg",
-    "category": "Gaming",
+    "category": "Action",
+    "kind": "action/platformer",
     "description": "Run, jump, stomp — reach the flag in 12 levels!",
     "added": "2026-12-02",
     "embed": true
@@ -159,7 +205,8 @@
     "author": "NexoArcade",
     "url": "https://mujahidmn131.github.io/web-games/arrow-grid-escape/",
     "thumb": "/thumbs/arrow-grid-escape.jpg",
-    "category": "Gaming",
+    "category": "Puzzle",
+    "kind": "puzzle/sliding",
     "description": "Tap arrows, slide the cube, escape the grid!",
     "added": "2026-12-02",
     "embed": true
@@ -170,7 +217,11 @@
     "author": "NexoArcade",
     "url": "https://mujahidmn131.github.io/web-games/pebblehold/",
     "thumb": "/thumbs/pebblehold.jpg",
-    "category": "Gaming",
+    "category": "Strategy",
+    "kind": "strategy/tower-defence",
+    "about": [
+      "buildings"
+    ],
     "description": "Draft the road, defend the Keep!",
     "added": "2026-12-02",
     "embed": true
@@ -181,7 +232,11 @@
     "author": "NexoArcade",
     "url": "https://mujahidmn131.github.io/web-games/sprocket-sort/",
     "thumb": "/thumbs/sprocket-sort.jpg",
-    "category": "Gaming",
+    "category": "Puzzle",
+    "kind": "puzzle/sorting",
+    "about": [
+      "machines"
+    ],
     "description": "Flip the diverters, sort every gear!",
     "added": "2026-12-02",
     "embed": true
@@ -193,6 +248,11 @@
     "url": "https://antgames.ai/play/warship-workshop/#play",
     "thumb": "/thumbs/warship-workshop.jpg",
     "category": "Strategy",
+    "kind": "strategy/auto-battler",
+    "about": [
+      "space",
+      "machines"
+    ],
     "description": "Free 3D spaceship builder and space auto battler with 289 parts, 30 hulls, and a 1000-rank online ladder. No sign-up, no pay-to-win.",
     "added": "2026-12-03",
     "embed": true
@@ -204,6 +264,11 @@
     "url": "https://antgames.ai/play/bridge-stress-test/",
     "thumb": "/thumbs/bridge-stress-test.jpg",
     "category": "Simulation",
+    "kind": "simulation/building",
+    "about": [
+      "buildings",
+      "machines"
+    ],
     "description": "Physics bridge-building simulation: draw truss bridges of timber, rope, iron, and steel, run trains across 60 levels, and watch live stress colours.",
     "added": "2026-12-03",
     "embed": true
@@ -215,6 +280,7 @@
     "url": "https://antgames.ai/play/scarecrow-smasher/",
     "thumb": "/thumbs/scarecrow-smasher.jpg",
     "category": "Action",
+    "kind": "action/brawler",
     "description": "Iron ball arena brawler where you only move while a chained iron ball swings and smashes 8 waves of scarecrows and the Scarecrow King.",
     "added": "2026-12-03",
     "embed": true
@@ -225,7 +291,14 @@
     "author": "Ant Games",
     "url": "https://antgames.ai/play/star-against-the-dark/",
     "thumb": "/thumbs/star-against-the-dark.jpg",
-    "category": "Roguelite",
+    "category": "Action",
+    "kind": "action/survivor",
+    "about": [
+      "space"
+    ],
+    "play": [
+      "daily"
+    ],
     "description": "Space survivor-like roguelite: play as a newborn star whipping orbiting worlds into enemies across 5 epochs, 5 bosses, daily runs, and endless mode.",
     "added": "2026-12-03",
     "embed": true
@@ -236,7 +309,11 @@
     "author": "Foreducator",
     "url": "https://www.hiddeno.com/en?utm_source=flisk_games&utm_medium=game_directory&utm_campaign=hiddeno_community_202612&utm_content=board_game_rematch",
     "thumb": "/thumbs/hiddeno.jpg",
-    "category": "Gaming",
+    "category": "Party and quiz",
+    "kind": "party/guess-your-friends",
+    "play": [
+      "friends"
+    ],
     "description": "Would you play a rematch after losing by one point? Pick O (yes) or X (no), then guess how many friends picked O, including yourself. Create a room and invite 2–11 friends. Free basic play in English or Korean, with no account. Thumbnail shows bot practice.",
     "added": "2026-12-08",
     "embed": false
@@ -247,18 +324,27 @@
     "author": "Daniel",
     "url": "https://tonvraiprix.com/?lang=en",
     "thumb": "/thumbs/ton-vrai-prix.png",
-    "category": "Gaming",
+    "category": "Party and quiz",
+    "kind": "party/quiz",
+    "about": [
+      "money"
+    ],
     "description": "A free humorous quiz: answer funny questions about your habits and choices, and the game calculates your true price in euros. In English, French and Danish.",
     "added": "2026-12-08",
     "embed": true
   },
   {
     "id": "spawn-co-mattshumer-aftershock",
-    "title": "A destruction game from one prompt",
+    "title": "Aftershock",
     "author": "@mattshumer_",
     "url": "https://www.spawn.co/@mattshumer/aftershock",
     "thumb": "https://www.spawn.co/api/og/box?owner=mattshumer&game=aftershock&pic=face&k=um8z1s",
-    "category": "GPT-6.3 Astra",
+    "category": "Action",
+    "kind": "action/destruction",
+    "about": [
+      "buildings"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A browser game where you wreck buildings and watch them come apart. The author says GPT-6.3 Astra made it in one go, and it is playable.",
     "added": "2026-12-18",
     "embed": false,
@@ -266,10 +352,16 @@
   },
   {
     "id": "blackrain-last-district-7gz-tokengremlin-chatgpt-site",
-    "title": "A Three.js browser game with 80 Blender meshes",
+    "title": "Black Rain: Requiem",
     "author": "@TokenGremlin",
     "url": "https://blackrain-last-district-7gz.tokengremlin.chatgpt.site/",
-    "category": "GPT-6.3 Astra",
+    "category": "Action",
+    "kind": "action/shooter",
+    "about": [
+      "monsters",
+      "city"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A Three.js browser game whose 80 meshes came from Python scripts run in Blender; the author says it took 50 minutes and 2% of the Pro quota. Demo linked.",
     "added": "2026-12-18",
     "embed": true,
@@ -277,11 +369,16 @@
   },
   {
     "id": "games-tslop-org-slopwater",
-    "title": "Slopwater, an underwater game you can play in the browser",
+    "title": "Slopwater",
     "author": "@theo",
     "url": "https://games.tslop.org/slopwater/",
     "thumb": "https://games.tslop.org/slopwater/share.jpg",
-    "category": "GPT-6.3 Astra",
+    "category": "Explore",
+    "kind": "explore/underwater",
+    "about": [
+      "sea"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A 3D game about exploring under the sea, made as a step up from the author's earlier “Fishslop” model test. It is live in the browser.",
     "added": "2026-12-18",
     "embed": true,
@@ -289,11 +386,17 @@
   },
   {
     "id": "1956-litbase-hu",
-    "title": "A game about the 1956 Hungarian revolution",
+    "title": "Corvin ’56",
     "author": "@bella_artur",
     "url": "https://1956.litbase.hu/",
     "thumb": "https://1956.litbase.hu/corvin-share.jpg",
-    "category": "GPT-6.3 Astra",
+    "category": "Action",
+    "kind": "action/shooter",
+    "about": [
+      "history",
+      "city"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A playable game about the 1956 Hungarian revolution that the author says came from one shot; demo linked.",
     "added": "2026-12-18",
     "embed": false,
@@ -301,11 +404,17 @@
   },
   {
     "id": "changfeng-guizang-op7418-chatgpt-site",
-    "title": "A mech flight game from a six-hour persistent run",
+    "title": "Changfeng, a flight above the clouds",
     "author": "@op7418",
     "url": "https://changfeng-guizang.op7418.chatgpt.site/",
     "thumb": "https://changfeng-guizang.op7418.chatgpt.site/cover.jpg",
-    "category": "GPT-6.3 Astra",
+    "category": "Driving and flying",
+    "kind": "driving/flying",
+    "about": [
+      "machines",
+      "sky"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A playable mech flying game; the author says it came from 6 hours in persistent mode. Demo linked.",
     "added": "2026-12-18",
     "embed": true,
@@ -313,11 +422,17 @@
   },
   {
     "id": "patch-gg-blendi-the-wandering-house",
-    "title": "A Howl's Moving Castle-inspired game, one shot",
+    "title": "The Wandering House",
     "author": "@BlendiByl",
     "url": "https://patch.gg/blendi/the-wandering-house",
     "thumb": "https://patch.gg/api/cards/block/blendi/the-wandering-house?v=1308ba2dc2ddb949",
-    "category": "GPT-6.3 Astra",
+    "category": "Explore",
+    "kind": "explore/vehicle",
+    "about": [
+      "machines",
+      "nature"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A 36-second game inspired by Howl's Moving Castle; the author says it came from one shot and was faster and cheaper than with Fable 5.2. Demo linked.",
     "added": "2026-12-18",
     "embed": true,
@@ -325,11 +440,19 @@
   },
   {
     "id": "arena-gtsfun-com",
-    "title": "A game built after seeing what others made",
+    "title": "Giantess Arena Lite",
     "author": "@gtsplayground",
     "url": "https://arena.gtsfun.com/",
     "thumb": "https://arena.gtsfun.com/arena-share.png",
-    "category": "GPT-6.3 Astra",
+    "category": "Action",
+    "kind": "action/hide-and-seek",
+    "about": [
+      "city"
+    ],
+    "play": [
+      "friends"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A 41-second game clip with a demo link; the post only says the author was inspired by what others built and gives no details.",
     "added": "2026-12-18",
     "embed": true,
@@ -337,10 +460,15 @@
   },
   {
     "id": "sudestada-firt-chatgpt-site",
-    "title": "A realistic FPS set in Buenos Aires",
+    "title": "Sudestada, Buenos Aires",
     "author": "@maxifirtman",
     "url": "https://sudestada.firt.chatgpt.site/",
-    "category": "GPT-6.3 Astra",
+    "category": "Action",
+    "kind": "action/shooter",
+    "about": [
+      "city"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A first-person shooter set in Buenos Aires with a trailer and a demo link; the author says the game and trailer took 1 hour 12 minutes.",
     "added": "2026-12-18",
     "embed": true,
@@ -348,11 +476,17 @@
   },
   {
     "id": "astrocade-com-s-kckhjofiur",
-    "title": "A racing game in 29 minutes",
+    "title": "Skyrift: Sky City Racing",
     "author": "@PlayAstrocade",
     "url": "https://www.astrocade.com/s/KcKHjOFiUR",
     "thumb": "https://d16qq0o35va7kz.cloudfront.net/images/Google_117549887446603479892/1797059503840_01M9MHFSQ043QT3VHK3GX4Z8VG.jpg?width=900&format=jpeg&quality=80&frame=first",
-    "category": "GPT-6.3 Astra",
+    "category": "Driving and flying",
+    "kind": "driving/racing",
+    "about": [
+      "cars",
+      "sky"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A racing game that the author says came from one shot in 29 minutes. Demo linked.",
     "added": "2026-12-18",
     "embed": true,
@@ -360,10 +494,16 @@
   },
   {
     "id": "sepehr071-github-io-sunflower-drive",
-    "title": "A game made in 20 minutes with no image API",
+    "title": "Sunflower Drive",
     "author": "@looper_in_time",
     "url": "https://sepehr071.github.io/sunflower-drive",
-    "category": "GPT-6.3 Astra",
+    "category": "Driving and flying",
+    "kind": "driving/road-trip",
+    "about": [
+      "cars",
+      "nature"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A game the author says took 20 minutes, with the model making everything itself and no image API used. Demo linked.",
     "added": "2026-12-18",
     "embed": true,
@@ -371,10 +511,12 @@
   },
   {
     "id": "heisei-game-castle-pages-dev",
-    "title": "A game built in about an hour",
+    "title": "Heisei Game Castle",
     "author": "@jigyodebug",
     "url": "https://heisei-game-castle.pages.dev/",
-    "category": "GPT-6.3 Astra",
+    "category": "Arcade",
+    "kind": "arcade/collection",
+    "madeWith": "GPT-6.3 Astra",
     "description": "A game the author made with the model; they say it took about an hour including tuning, and a playable demo is linked, but the post doesn't describe it.",
     "added": "2026-12-18",
     "embed": false,
@@ -382,10 +524,15 @@
   },
   {
     "id": "astraboy-sky-circuit-vercel-app",
-    "title": "A character modeled, rigged and animated through fal MCP",
+    "title": "Astra Boy: Sky Circuit",
     "author": "@fal",
     "url": "https://astraboy-sky-circuit.vercel.app/",
-    "category": "GPT-6.3 Astra",
+    "category": "Driving and flying",
+    "kind": "driving/flying",
+    "about": [
+      "sky"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "Codex with the fal MCP and Blender modeled, rigged and animated a character for a game; a demo and a YouTube video are linked. Posted by fal, a tool vendor.",
     "added": "2026-12-18",
     "embed": true,
@@ -393,10 +540,16 @@
   },
   {
     "id": "bubbbly-com-games-konbini-html",
-    "title": "A Blender game scene and characters the model designed",
+    "title": "Konbini, a seaside shop",
     "author": "@ann_nnng",
     "url": "https://www.bubbbly.com/games/konbini.html",
-    "category": "GPT-6.3 Astra",
+    "category": "Explore",
+    "kind": "explore/walk",
+    "about": [
+      "sea",
+      "food"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A 45-second Blender game scene whose scene and characters the author says the model designed itself, first time using Blender with it. Demo linked.",
     "added": "2026-12-18",
     "embed": true,
@@ -404,10 +557,15 @@
   },
   {
     "id": "astra63-3d-worlds-midori-tatsuta-workers-dev",
-    "title": "A game base built in Blender overnight",
+    "title": "Six 3D worlds",
     "author": "@midori_tatsuta",
     "url": "https://astra63-3d-worlds.midori-tatsuta.workers.dev/",
-    "category": "GPT-6.3 Astra",
+    "category": "Not a game",
+    "kind": "other/scene",
+    "about": [
+      "buildings"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A 30-second test of a game foundation that the author says the model built in Blender while they slept; a demo link is included.",
     "added": "2026-12-18",
     "embed": true,
@@ -415,11 +573,17 @@
   },
   {
     "id": "stillwater-aquarium-vercel-app",
-    "title": "A 3D aquarium simulation game",
+    "title": "Stillwater, a fish-breeding aquarium",
     "author": "@DeryaTR_",
     "url": "https://stillwater-aquarium.vercel.app/",
     "thumb": "https://stillwater-aquarium.vercel.app/assets/water-garden-v014.jpg",
-    "category": "GPT-6.3 Astra",
+    "category": "Simulation",
+    "kind": "simulation/nature",
+    "about": [
+      "animals",
+      "sea"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A 3D aquarium simulation game the author built with Astra, shown in a 90-second video, with a demo link.",
     "added": "2026-12-18",
     "embed": true,
@@ -427,10 +591,15 @@
   },
   {
     "id": "sepehr071-github-io-interstellar-tars",
-    "title": "Interstellar's docking scene as a 3D game",
+    "title": "Hard Dock: Endurance",
     "author": "@looper_in_time",
     "url": "https://sepehr071.github.io/interstellar-tars/",
-    "category": "GPT-6.3 Astra",
+    "category": "Driving and flying",
+    "kind": "driving/docking",
+    "about": [
+      "space"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "The docking scene from Interstellar rebuilt as a 3D game, with no external APIs according to the author; code and a demo are linked.",
     "added": "2026-12-18",
     "embed": true,
@@ -438,10 +607,15 @@
   },
   {
     "id": "card-fi-com-cardverse",
-    "title": "A card game from 81 card images",
+    "title": "Cardverse, an interactive 3D short film",
     "author": "@lengs4189",
     "url": "https://card-fi.com/cardverse/",
-    "category": "GPT-6.3 Astra",
+    "category": "Not a game",
+    "kind": "other/scene",
+    "about": [
+      "space"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "The author gave Codex 81 card images and got a playable game; they say Astra at High took 20 minutes and 20% of a Plus account's quota. A demo is linked.",
     "added": "2026-12-18",
     "embed": false,
@@ -449,10 +623,15 @@
   },
   {
     "id": "vesperborn-vercel-app",
-    "title": "A Warframe-style game built in one prompt",
+    "title": "Vesperborn: The Sunken Choir",
     "author": "@Av1dlive",
     "url": "https://vesperborn.vercel.app/",
-    "category": "GPT-6.3 Astra",
+    "category": "Action",
+    "kind": "action/adventure",
+    "about": [
+      "sky"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A Warframe-style game with Unreal Engine, Blender and GPT images. The author says it took 4 h 46 min from one prompt and they had no design experience; demo attached.",
     "added": "2026-12-18",
     "embed": true,
@@ -460,11 +639,16 @@
   },
   {
     "id": "opengame-io-fate-og-warfare",
-    "title": "OG Snipes remixed into two new games",
+    "title": "OG Warfare",
     "author": "@0xRishi",
     "url": "https://opengame.io/@fate/og-warfare",
     "thumb": "https://opengame.io/api/og/game/m9udc3nq4k/card?v=2&d=18&a=9080ff8f&o=1&s=plain",
-    "category": "GPT-6.3 Astra",
+    "category": "Action",
+    "kind": "action/shooter",
+    "play": [
+      "friends"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "The author says the model turned OG Snipes into OG Warfare and OG Shotties overnight, adding 24 maps and 114 weapons on a kaigen3d base; a demo is linked.",
     "added": "2026-12-18",
     "embed": false,
@@ -472,11 +656,17 @@
   },
   {
     "id": "sunbreak-gt-vercel-app",
-    "title": "A racing game with a car model redone in Blender",
+    "title": "Sunbreak GT",
     "author": "@0xTanlang",
     "url": "https://sunbreak-gt.vercel.app/",
     "thumb": "https://sunbreak-gt.vercel.app/cover.jpg",
-    "category": "GPT-6.3 Astra",
+    "category": "Driving and flying",
+    "kind": "driving/racing",
+    "about": [
+      "cars",
+      "sea"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A racing game. The author found the first car too fake and had the model redo it in Blender in a second pass; a demo link is attached.",
     "added": "2026-12-18",
     "embed": true,
@@ -484,10 +674,16 @@
   },
   {
     "id": "agoeldi-com-alpenrush",
-    "title": "A GTA-style game set in the author's hometown, with trailer",
+    "title": "Alpenrush, St. Gallen",
     "author": "@agoeldi",
     "url": "https://agoeldi.com/alpenrush",
-    "category": "GPT-6.3 Astra",
+    "category": "Explore",
+    "kind": "explore/open-world",
+    "about": [
+      "city",
+      "cars"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A GTA-style game set in the author's hometown, with a 32-second trailer made from a one-sentence prompt; a demo link is attached.",
     "added": "2026-12-18",
     "embed": true,
@@ -495,11 +691,19 @@
   },
   {
     "id": "spawn-co-25th-back-door-play",
-    "title": "A zombie arena game in one shot",
+    "title": "Back Door",
     "author": "@25THPRMR",
     "url": "https://www.spawn.co/@25th/back-door/play",
     "thumb": "https://www.spawn.co/api/og/box?owner=25th&game=back-door&pic=face&k=1e5y4zx",
-    "category": "GPT-6.3 Astra",
+    "category": "Action",
+    "kind": "action/shooter",
+    "about": [
+      "monsters"
+    ],
+    "play": [
+      "adult"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A zombie arena game the author says Astra made in one shot; a demo link is included.",
     "added": "2026-12-18",
     "embed": false,
@@ -507,10 +711,15 @@
   },
   {
     "id": "sunbreak-skate-bay-toastydish-chatgpt-site",
-    "title": "Sunbreak Skate, a 3D skateboarding game",
+    "title": "Sunbreak Skate",
     "author": "@meow2149",
     "url": "https://sunbreak-skate-bay.toastydish.chatgpt.site/",
-    "category": "GPT-6.3 Astra",
+    "category": "Sport",
+    "kind": "sport/skateboarding",
+    "about": [
+      "sea"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A 3D skateboarding game deployed on ChatGPT Sites with an online demo; the author says the model handled the complex brief and fine details better than before.",
     "added": "2026-12-18",
     "embed": true,
@@ -522,7 +731,9 @@
     "author": "@primenic_eth",
     "url": "https://superteam.fun/earn/hackathon/long-tail",
     "thumb": "https://superteam.fun/assets/hackathon/long-tail/og.png",
-    "category": "GPT-6.3 Astra",
+    "category": "Not a game",
+    "kind": "other/page",
+    "madeWith": "GPT-6.3 Astra",
     "description": "A game whose concept GPT-6.3 suggested after the author planned a crypto game; the author says it was rebuilt three days before a hackathon deadline. A demo link is included.",
     "added": "2026-12-18",
     "embed": false,
@@ -530,10 +741,16 @@
   },
   {
     "id": "iron-harbor-city-notf0208-chatgpt-site",
-    "title": "Iron Harbor City, a city-smashing game",
+    "title": "Iron Harbor City",
     "author": "@BeyondTheBoxCN",
     "url": "https://iron-harbor-city.notf0208.chatgpt.site/",
-    "category": "GPT-6.3 Astra",
+    "category": "Action",
+    "kind": "action/destruction",
+    "about": [
+      "city",
+      "monsters"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A game where a green giant cracks roads, throws taxis and collapses buildings; the author says the destruction physics were written in pure Rust, with no engine or PhysX. Someone else made it.",
     "added": "2026-12-18",
     "embed": true,
@@ -541,11 +758,13 @@
   },
   {
     "id": "cosmintrica-itch-io-still",
-    "title": "Exploring behind the painted hills of a game jam entry",
+    "title": "Still",
     "author": "@cosmintrica",
     "url": "https://cosmintrica.itch.io/still",
     "thumb": "https://img.itch.zone/aW1nLzMyMzQ5MDk4LnBuZw==/original/D6Q%2BOD.png",
-    "category": "GPT-6.3 Astra",
+    "category": "Explore",
+    "kind": "explore/story",
+    "madeWith": "GPT-6.3 Astra",
     "description": "A separate Unreal Engine 5.9 copy of the author's AI MegaJam game, with a boy modeled in Tripo Studio; there is a demo, and the scene was recorded frame by frame.",
     "added": "2026-12-18",
     "embed": false,
@@ -553,10 +772,12 @@
   },
   {
     "id": "next-bounty-crewota-com",
-    "title": "A card game where your card is the next bounty",
+    "title": "Next Bounty",
     "author": "@creative_wotaku",
     "url": "https://next-bounty.crewota.com/",
-    "category": "GPT-6.3 Astra",
+    "category": "Cards",
+    "kind": "cards/duel",
+    "madeWith": "GPT-6.3 Astra",
     "description": "A simple card game in which the card you play becomes the next bounty target, with a music video the author also had Astra make. A demo link is included.",
     "added": "2026-12-18",
     "embed": true,
@@ -568,7 +789,12 @@
     "author": "@FiniYang",
     "url": "https://lab.finiyang.com/#navigator-station",
     "thumb": "https://lab.finiyang.com/og-cover.jpg?v=20261219",
-    "category": "GPT-6.3 Astra",
+    "category": "Not a game",
+    "kind": "other/page",
+    "about": [
+      "space"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "Both models got the same prompt at top thinking levels for a playable single file; Astra took 42 min 57 s, 636 KB, 618k faces, Neon 22 min 56 s, 648 KB, 92k.",
     "added": "2026-12-18",
     "embed": true,
@@ -576,11 +802,17 @@
   },
   {
     "id": "patch-gg-rehan-starfall-vale",
-    "title": "A one-shot demo with a playable link",
+    "title": "Starfall Vale",
     "author": "@rehan_shei",
     "url": "https://patch.gg/rehan/starfall-vale",
     "thumb": "https://patch.gg/api/cards/block/rehan/starfall-vale?v=a2efeb78bed5126e",
-    "category": "GPT-6.3 Astra",
+    "category": "Explore",
+    "kind": "explore/walk",
+    "about": [
+      "nature",
+      "magic"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A 26-second demo the author says was made in one shot; a demo link is attached, and the post doesn't say what it shows.",
     "added": "2026-12-18",
     "embed": true,
@@ -588,10 +820,15 @@
   },
   {
     "id": "covelet-oooo-so",
-    "title": "A Three.js remake of the game Sandcastle, plus its launch vi",
+    "title": "Covelet, a tide cottage",
     "author": "@cats_juice",
     "url": "https://covelet.oooo.so/",
-    "category": "GPT-6.3 Astra",
+    "category": "Simulation",
+    "kind": "simulation/building",
+    "about": [
+      "sea"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A 20-minute Three.js recreation of Sandcastle, three days before its release, plus a launch video the model made in another 10 minutes. The author says details trail the original.",
     "added": "2026-12-18",
     "embed": true,
@@ -599,10 +836,15 @@
   },
   {
     "id": "mossmere-netlify-app",
-    "title": "An interactive 3D village in pure code",
+    "title": "Mossmere",
     "author": "@MMaxFan",
     "url": "https://mossmere.netlify.app/",
-    "category": "GPT-6.3 Astra",
+    "category": "Simulation",
+    "kind": "simulation/village",
+    "about": [
+      "magic"
+    ],
+    "madeWith": "GPT-6.3 Astra",
     "description": "A 3D game village generated in pure code in which every element can be interacted with; a demo link is included.",
     "added": "2026-12-18",
     "embed": true,
@@ -614,18 +856,31 @@
     "author": "Block Puzzle Torture",
     "url": "https://blockpuzzletorture.space/gummy-snap",
     "thumb": "https://img.blockpuzzletorture.space/s_1n4268533v6p6u/share.c528ebb7cc.png",
-    "category": "Gaming",
+    "category": "Puzzle",
+    "kind": "puzzle/packing",
+    "about": [
+      "food"
+    ],
+    "play": [
+      "daily"
+    ],
     "description": "Fill a box with gummy candies by splitting and rejoining pieces. The daily puzzle and first nine boxes are free without an account. An optional one-time pass normally unlocks later boxes and Free Play.",
     "added": "2026-12-19",
     "embed": false
   },
   {
     "id": "ruhrside-com",
-    "title": "Ruhrside, an open world of the author's hometown",
+    "title": "Ruhrside",
     "author": "@felixrieseberg",
     "url": "https://ruhrside.com",
     "thumb": "https://ruhrside.com/img/share.jpg",
-    "category": "Claude Opus 5.6",
+    "category": "Explore",
+    "kind": "explore/open-world",
+    "about": [
+      "city",
+      "cars"
+    ],
+    "madeWith": "Claude Opus 5.6",
     "description": "An open-world browser game: walk, drive, sail and fly through Mülheim an der Ruhr, rebuilt from open map data. The author says they built it with Opus 5.6.",
     "added": "2026-12-21",
     "embed": true,
@@ -636,7 +891,15 @@
     "title": "Snowbody, a snowboarding game you play with your body",
     "author": "@maxleiter",
     "url": "https://claude.ai/artifact/RcbnU7bwzvEfy3DLerYxSz?sk=kQ7u0Ou0XD5TywQZg23w_A",
-    "category": "Claude Opus 5.6",
+    "category": "Sport",
+    "kind": "sport/snowboarding",
+    "about": [
+      "winter"
+    ],
+    "play": [
+      "body"
+    ],
+    "madeWith": "Claude Opus 5.6",
     "description": "A snowboarding game in a Claude artifact that uses the camera: stand sideways and lean to steer, or click to play.",
     "added": "2026-12-21",
     "embed": false,
@@ -648,7 +911,12 @@
     "author": "@emollick",
     "url": "https://play-times-table.netlify.app/",
     "thumb": "https://play-times-table.netlify.app/card.jpg",
-    "category": "Claude Opus 5.6",
+    "category": "Arcade",
+    "kind": "arcade/collection",
+    "about": [
+      "history"
+    ],
+    "madeWith": "Claude Opus 5.6",
     "description": "Switch the year and the genre while you play, and the rules change too. The author says Opus 5.6 built it in about three and a half hours, then a few more prompts.",
     "added": "2026-12-21",
     "embed": true,
@@ -659,7 +927,12 @@
     "title": "Standing Rain, a first-person shooter made in 48 minutes",
     "author": "@RezAIT00",
     "url": "https://rezait00.github.io/agent-demos/prompts/standing-rain/generations/opus-5.6-claude-code-team/standing-rain.html",
-    "category": "Claude Opus 5.6",
+    "category": "Action",
+    "kind": "action/shooter",
+    "about": [
+      "weather"
+    ],
+    "madeWith": "Claude Opus 5.6",
     "description": "An FPS the author says three Opus 5.6 subagents made in 48 minutes. The prompt and source are in the author's repo.",
     "added": "2026-12-21",
     "embed": true,
@@ -670,7 +943,12 @@
     "title": "Midnight Run, a holiday pinball game",
     "author": "@tjake",
     "url": "https://claude.ai/artifact/8ZW8aRH2usnEmPsXDzMx1d",
-    "category": "Claude Opus 5.6",
+    "category": "Arcade",
+    "kind": "arcade/pinball",
+    "about": [
+      "winter"
+    ],
+    "madeWith": "Claude Opus 5.6",
     "description": "A Christmas Eve pinball table with three balls and six jobs to finish before midnight. The author says Opus 5.6 made it in one shot.",
     "added": "2026-12-21",
     "embed": false,
@@ -682,7 +960,12 @@
     "author": "@MaybeFlorent",
     "url": "https://tire-money.vercel.app/",
     "thumb": "https://tire-money.vercel.app/preview.jpg",
-    "category": "Claude Opus 5.6",
+    "category": "Driving and flying",
+    "kind": "driving/drifting",
+    "about": [
+      "cars"
+    ],
+    "madeWith": "Claude Opus 5.6",
     "description": "Drift around roundabouts and a container yard. The author says Opus 5.6 made it from a single prompt.",
     "added": "2026-12-21",
     "embed": true,
@@ -693,7 +976,9 @@
     "title": "Afterlight, a first-person shooter in the browser",
     "author": "@agreeahmed",
     "url": "https://games.flowglad.com/claude/fps/",
-    "category": "Claude Opus 5.6",
+    "category": "Action",
+    "kind": "action/shooter",
+    "madeWith": "Claude Opus 5.6",
     "description": "A first-person shooter that runs in the browser. The author says Opus 5.6 made it for Andres Gonzalez.",
     "added": "2026-12-21",
     "embed": true,
@@ -704,7 +989,13 @@
     "title": "Eyewall, a drive to outrun a tornado",
     "author": "@Logesh236",
     "url": "https://eyewall-sage.vercel.app/",
-    "category": "Claude Opus 5.6",
+    "category": "Driving and flying",
+    "kind": "driving/escape",
+    "about": [
+      "cars",
+      "weather"
+    ],
+    "madeWith": "Claude Opus 5.6",
     "description": "Outrun a tornado in a sports car. The author built it with Opus 5.5, then had Opus 5.6 audit and upgrade it.",
     "added": "2026-12-21",
     "embed": true,
@@ -715,7 +1006,12 @@
     "title": "Sunset Clash, a fighting game at a shrine",
     "author": "@czarr122123",
     "url": "https://sunset-clash.vercel.app/",
-    "category": "Claude Opus 5.6",
+    "category": "Action",
+    "kind": "action/fighting",
+    "play": [
+      "friends"
+    ],
+    "madeWith": "Claude Opus 5.6",
     "description": "Five fighters, an arcade mode and two players on one keyboard. The author says Opus 5.6 made it in about one prompt.",
     "added": "2026-12-21",
     "embed": true,
@@ -726,7 +1022,13 @@
     "title": "Beast, a giant monster that wrecks a city",
     "author": "@oba_agba",
     "url": "https://bashirk.github.io/beast/",
-    "category": "Claude Opus 5.6",
+    "category": "Action",
+    "kind": "action/destruction",
+    "about": [
+      "city",
+      "monsters"
+    ],
+    "madeWith": "Claude Opus 5.6",
     "description": "Play a giant beast and wreck a city, in one 48 KB HTML file with no engine or assets, the author says.",
     "added": "2026-12-21",
     "embed": true,
@@ -737,7 +1039,12 @@
     "title": "Chrono Siege, a tower battle across nine eras",
     "author": "@GalZakay",
     "url": "https://t-war.co.il/CS",
-    "category": "Claude Opus 5.6",
+    "category": "Strategy",
+    "kind": "strategy/base-battle",
+    "about": [
+      "history"
+    ],
+    "madeWith": "Claude Opus 5.6",
     "description": "Train units, build turrets and advance from age to age to break the enemy base. The author credits Opus 5.6 for the game design.",
     "added": "2026-12-21",
     "embed": false,
@@ -749,7 +1056,12 @@
     "author": "@morphhyy",
     "url": "https://curse-machhapuchre.bbibek.xyz/",
     "thumb": "https://curse-machhapuchre.bbibek.xyz/og.jpg",
-    "category": "Claude Opus 5.6",
+    "category": "Explore",
+    "kind": "explore/story",
+    "about": [
+      "mountains"
+    ],
+    "madeWith": "Claude Opus 5.6",
     "description": "Follow your father up the mountain nobody climbs, after only his journal came back. The author made it to test Opus 5.6.",
     "added": "2026-12-21",
     "embed": true,
@@ -761,7 +1073,12 @@
     "author": "@painszl",
     "url": "https://cxkki.github.io/looptown/",
     "thumb": "https://cxkki.github.io/looptown/screenshot.jpg",
-    "category": "Claude Opus 5.6",
+    "category": "Explore",
+    "kind": "explore/open-world",
+    "about": [
+      "city"
+    ],
+    "madeWith": "Claude Opus 5.6",
     "description": "An open-world game with rope swinging and a portal gun to five worlds. Opus 5.6 ran it and Sonnet 5.6 wrote most code, the author says.",
     "added": "2026-12-21",
     "embed": true,
@@ -772,7 +1089,12 @@
     "title": "Maze Munch 3D, a maze chase game",
     "author": "@TheGameSlop",
     "url": "https://gameslop.live/lab/retro-3d/claude-opus-5-6-maze-1/",
-    "category": "Claude Opus 5.6",
+    "category": "Arcade",
+    "kind": "arcade/maze",
+    "about": [
+      "nature"
+    ],
+    "madeWith": "Claude Opus 5.6",
     "description": "Eat every seed in a garden maze while four chasers hunt you. Made with Opus 5.6 in the author's model benchmark.",
     "added": "2026-12-21",
     "embed": false,
@@ -784,7 +1106,13 @@
     "author": "@NaBekhterev",
     "url": "https://opengame.io/g/k6j2ff7gex",
     "thumb": "https://opengame.io/api/og/game/k6j2ff7gex/card?v=1&d=18&a=8662d316&s=plain",
-    "category": "Claude Opus 5.6",
+    "category": "Simulation",
+    "kind": "simulation/nature",
+    "about": [
+      "animals",
+      "sky"
+    ],
+    "madeWith": "Claude Opus 5.6",
     "description": "You are a flock of starlings holding up the sun. The author says Opus 5.6 made it from one prompt, with code only.",
     "added": "2026-12-21",
     "embed": false,
@@ -796,7 +1124,12 @@
     "author": "Ryeblablabla",
     "url": "https://i18n.koudaiclick.com/",
     "thumb": "https://koudaiclick.com/assets/lingchong/branding/share.jpg?v=89ed33dec2c18ddc",
-    "category": "Gaming",
+    "category": "Idle",
+    "kind": "idle/pet",
+    "about": [
+      "animals",
+      "magic"
+    ],
     "description": "Catch a dragon egg and raise it to level 22. Pick one evolution. The egg stays in your collection, so you can go back for the other four. Free idle RPG in English. Beta progress resets at launch.",
     "added": "2026-12-22",
     "embed": false
@@ -807,7 +1140,14 @@
     "author": "Poison Game",
     "url": "https://games.poisongames.workers.dev/en/games/special-striker/",
     "thumb": "https://games.poisongames.workers.dev/share/en/special-striker.jpg",
-    "category": "Gaming",
+    "category": "Action",
+    "kind": "action/shooter",
+    "about": [
+      "sea"
+    ],
+    "play": [
+      "friends"
+    ],
     "description": "A 3D shooter for phones and desktops: 30 solo missions on a chain of islands, 3v3 matches and co-op for up to six with an invite link. Free, with ads.",
     "added": "2026-12-24",
     "embed": false
@@ -818,7 +1158,14 @@
     "author": "Lz020316",
     "url": "https://lz020316.github.io/sundial-strait/#daily",
     "thumb": "https://lz020316.github.io/sundial-strait/banner.png",
-    "category": "Gaming",
+    "category": "Puzzle",
+    "kind": "puzzle/route",
+    "about": [
+      "sea"
+    ],
+    "play": [
+      "daily"
+    ],
     "description": "Take the ferry to the lighthouse using every route exactly once. Each crossing flips day to night or back again. A free daily puzzle with no ads or sign-up.",
     "added": "2026-12-25",
     "embed": false

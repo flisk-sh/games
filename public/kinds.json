@@ -1,0 +1,21 @@
+{
+  "kinds": {
+    "action": { "label": "Action", "kinds": { "shooter": "Shooters", "survivor": "Survivors", "fighting": "Fighting", "brawler": "Brawlers", "destruction": "Destruction", "platformer": "Jump and run", "adventure": "Action adventure", "hide-and-seek": "Hide and seek" } },
+    "driving": { "label": "Driving and flying", "kinds": { "racing": "Racing", "drifting": "Drifting", "road-trip": "Road trips", "escape": "Escapes", "flying": "Flying", "docking": "Docking" } },
+    "puzzle": { "label": "Puzzle", "kinds": { "merge": "Merge", "sliding": "Sliding", "sorting": "Sorting", "packing": "Packing", "route": "Find the route", "word": "Words" } },
+    "arcade": { "label": "Arcade", "kinds": { "timing": "Timing", "slicing": "Slicing", "brick-breaker": "Brick breakers", "pinball": "Pinball", "maze": "Maze chases", "collection": "Many small games" } },
+    "explore": { "label": "Explore", "kinds": { "open-world": "Open worlds", "walk": "Places to walk", "vehicle": "Odd vehicles", "underwater": "Under water", "story": "Stories" } },
+    "strategy": { "label": "Strategy", "kinds": { "tower-defence": "Tower defence", "base-battle": "Base battles", "auto-battler": "Auto battlers", "kitchen": "Kitchens" } },
+    "simulation": { "label": "Simulation", "kinds": { "building": "Building", "nature": "Nature", "village": "Villages" } },
+    "sport": { "label": "Sport", "kinds": { "basketball": "Basketball", "skateboarding": "Skateboarding", "snowboarding": "Snowboarding" } },
+    "party": { "label": "Party and quiz", "kinds": { "guess-your-friends": "Guess your friends", "quiz": "Quizzes" } },
+    "idle": { "label": "Idle", "kinds": { "clicker": "Clickers", "pet": "Raise a pet" } },
+    "cards": { "label": "Cards", "kinds": { "duel": "Card duels" } },
+    "other": { "label": "Not a game", "kinds": { "scene": "3D scenes and films", "page": "Pages" } }
+  },
+  "about": {
+    "animals": "Animals", "buildings": "Buildings", "cars": "Cars", "city": "Cities", "computers": "Computers", "food": "Food", "history": "History", "machines": "Machines",
+    "magic": "Magic", "money": "Money", "monsters": "Monsters", "mountains": "Mountains", "nature": "Nature", "sea": "Sea", "sky": "Sky", "space": "Space", "weather": "Weather", "winter": "Winter"
+  },
+  "play": { "adult": "18 and over", "body": "Play with your body", "daily": "A new one every day", "friends": "With friends" }
+}
