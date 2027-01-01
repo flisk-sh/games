@@ -1429,5 +1429,20 @@
     "description": "Paste a public GitHub repository and walk around a pixel-art map of its main files, with districts, guardians and paths showing links between files. Free in browser, no account needed.",
     "added": "2026-12-31",
     "embed": false
+  },
+  {
+    "id": "virtual-diwali",
+    "title": "Virtual Diwali",
+    "author": "Abhas Tandon",
+    "url": "https://virtualdiwali.com/",
+    "thumb": "https://virtualdiwali.com/og.jpg",
+    "category": "Explore",
+    "kind": "explore/walk",
+    "about": [
+      "city"
+    ],
+    "description": "Walk through an old Indian river town on Diwali night: light 108 lamps, find 16 hidden boxes of fireworks and send a wish lantern into a sky every player shares. Works on phones, no account needed.",
+    "added": "2027-01-01",
+    "embed": false
   }
 ]
